@@ -32,13 +32,22 @@ for i,n in enumerate(notes,1):
     title, desc, slug = n["title"], n["desc"], n["slug"]
     meta = " · ".join(n["tags"])
     cards.append(f'<a class="entry" data-tags="{escape("|".join(n["tags"]))}" href="{link(slug)}"><small>{i:02} / {meta}</small><h3>{title}</h3><p>{desc}</p><span>{n["when"]}</span></a>')
-    sections = "".join(f'<section id="s{j}"><h2>{h}</h2><p>{p}</p></section>' for j,(h,p) in enumerate(n["sections"],1))
+    sections = ""
+    for j, (heading, text) in enumerate(n["sections"], 1):
+        paragraphs = "".join(f"<p>{escape(p)}</p>" for p in text.split("\n\n"))
+        image = visual(slug) if slug in figures and j == 2 else ""
+        sections += f'<section id="s{j}"><h2>{escape(heading)}</h2>{paragraphs}{image}</section>'
     toc = '<hr><span class="mono">이 글의 목차</span>' + "".join(f'<a class="toc" href="#s{j}">{h}</a>' for j,(h,_) in enumerate(n["sections"],1))
     nxt=notes[i % len(notes)]
-    if slug in figures:
-        sections += visual(slug)
     if slug == "vip":
-        sections += '<section><h2>관련 사례 · 폭죽 자동 소모</h2><p>버프 아이템의 자동 사용에서는 요청을 보냈다는 사실과 효과가 적용됐다는 사실을 구분해야 한다. 아래는 그 차이를 설명하기 위한 개념도다.</p></section>' + visual("buff")
+        heading = "별도 사례: 폭죽 아이템 과다 소모 원인 분석"
+        toc += f'<a class="toc" href="#firework">{heading}</a>'
+        sections += (f'<section id="firework"><h2>{heading}</h2>'
+                     '<p>폭죽 아이템이 자동 사용 중 필요 이상으로 소모되는 현상을 분석했다. '
+                     '아이템 사용을 요청한 시점과 버프 효과가 반영된 시점 사이에 차이가 있어, '
+                     '효과가 아직 보이지 않는다는 사실만으로 아이템이 사용되지 않았다고 판단할 수 없었다.</p>'
+                     '<p>이 건에서 내가 맡은 범위는 원인 분석까지였다. 수정 대상은 클라이언트 코드였고, '
+                     '실제 코드 변경은 클라이언트 개발자가 담당했다.</p>' + visual("buff") + '</section>')
     save(slug+".html", page(title,f'<article><a class="back" href="./index.html#notes">← 기술 기록</a><div class="kicker">CASE {i:02} / {meta}</div><h1>{title}</h1><small>{n["when"]}</small><p class="lead">{desc}</p>{sections}<a class="next" href="{link(nxt["slug"])}">다음 기록 · {nxt["title"]} →</a></article>',toc))
 
 buttons=''.join(f'<button type="button" data-tag="{t}" aria-pressed="false">{t}</button>' for t in tags)
