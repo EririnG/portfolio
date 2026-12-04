@@ -19,6 +19,11 @@ def save(name, data):
     (ROOT / name).write_text(data, encoding="utf8")
 
 cards = []
+figures = {"payment":["아이템몰 구매 흐름","결제 완료와 상품 수령은 별도로 확인한다."],"rewards":["이벤트 종료 보상","같은 시점에 모두 처리하지 않아도 미수령 보상을 지급할 수 있다."],"migration":["빌드 환경 전환","빌드 성공과 게임 동작 검증을 별도 단계로 두었다."],"vip":["VIP 등급과 혜택","성장에 기여하는 행동과 등급에 따라 달라지는 혜택을 연결했다."],"preset":["진형 프리셋","능력치를 복사하지 않고 용병과 배치 위치를 저장한다."],"buff":["버프 아이템 자동 사용","사용 요청을 보낸 시점과 효과가 반영된 시점을 구분한다."]}
+def visual(key):
+    title, caption = figures[key]
+    path = "./assets/figures/" + key + ".svg"
+    return f'<figure><a href="{path}" aria-label="{title} 크게 보기"><img src="{path}" alt="{title}" width="480" height="216" style="max-width:100%;height:auto"></a><figcaption>{caption}</figcaption></figure>'
 tags = sorted({tag for n in notes for tag in n["tags"]})
 for i,n in enumerate(notes,1):
     title, desc, slug = n["title"], n["desc"], n["slug"]
@@ -27,11 +32,15 @@ for i,n in enumerate(notes,1):
     sections = "".join(f'<section id="s{j}"><h2>{h}</h2><p>{p}</p></section>' for j,(h,p) in enumerate(n["sections"],1))
     toc = '<hr><span class="mono">이 글의 목차</span>' + "".join(f'<a class="toc" href="#s{j}">{h}</a>' for j,(h,_) in enumerate(n["sections"],1))
     nxt=notes[i % len(notes)]
+    if slug in figures:
+        sections += visual(slug)
+    if slug == "vip":
+        sections += '<section><h2>관련 사례 · 폭죽 자동 소모</h2><p>버프 아이템의 자동 사용에서는 요청을 보냈다는 사실과 효과가 적용됐다는 사실을 구분해야 한다. 아래는 그 차이를 설명하기 위한 개념도다.</p></section>' + visual("buff")
     save(slug+".html", page(title,f'<article><a class="back" href="./index.html#notes">← 기술 기록</a><div class="kicker">CASE {i:02} / {meta}</div><h1>{title}</h1><small>{n["when"]}</small><p class="lead">{desc}</p>{sections}<a class="next" href="{link(nxt["slug"])}">다음 기록 · {nxt["title"]} →</a></article>',toc))
 
 buttons=''.join(f'<button type="button" data-tag="{t}" aria-pressed="false">{t}</button>' for t in tags)
 body=f'''<div class="kicker">ENGINEERING JOURNAL / GAME SERVER</div><h1>백강민의 서버 개발 노트</h1><p class="lead">아틀란티카에 첫 인게임 결제를 도입한 서버 개발자입니다.</p>
 <a class="feature" href="./incident.html"><small>대표 기록 / 라이브 장애 분석</small><h2>크래시가 난 위치가 곧 원인일까?</h2><p>덤프와 로그에서 단서를 찾고, 수정 전후에 같은 조건을 반복해 원인에 대한 판단을 검증했습니다.</p><strong>사례 읽기 →</strong></a>
-<section id="notes"><div class="bar"><h2>기술 기록</h2><output id="count" aria-live="polite">5편</output></div><div id="filters" hidden><input id="search" type="search" placeholder="제목 · 설명 · 기술 검색" aria-label="기술 기록 검색"><div class="tags"><button type="button" data-tag="" aria-pressed="true">전체</button>{buttons}</div></div><div id="entries">{"".join(cards)}</div><p hidden id="empty">일치하는 기록이 없습니다. <button type="button" id="reset">조건 초기화</button></p></section>
+<section id="notes"><div class="bar"><h2>기술 기록</h2><output id="count" aria-live="polite">{len(notes)}편</output></div><div id="filters" hidden><input id="search" type="search" placeholder="제목 · 설명 · 기술 검색" aria-label="기술 기록 검색"><div class="tags"><button type="button" data-tag="" aria-pressed="true">전체</button>{buttons}</div></div><div id="entries">{"".join(cards)}</div><p hidden id="empty">일치하는 기록이 없습니다. <button type="button" id="reset">조건 초기화</button></p></section>
 <section id="career"><h2>경력</h2><h3>밸로프 · 아틀란티카</h3><small>2025.01 – 재직 중</small><p>C++ 콘텐츠 서버와 MSSQL 테이블·프로시저, 패킷 설계 및 테스트. EU 격주 정기점검과 라이브 장애 대응.</p><h3>KOG · 서버 프로그래머 인턴</h3><small>2024.07 – 2024.08</small><p>C# 서버 구조를 문서화하고 최근 3시간의 매치메이킹 데이터를 바탕으로 예상 대기 시간을 계산해 클라이언트에 전달했습니다.</p></section>'''
-save("index.html",page("게임 서버 개발 노트",body,'<hr><a class="toc" href="#notes">기술 기록 <small>05</small></a><a class="toc" href="#career">경력</a>'))
+save("index.html",page("게임 서버 개발 노트",body,f'<hr><a class="toc" href="#notes">기술 기록 <small>{len(notes):02d}</small></a><a class="toc" href="#career">경력</a>'))
