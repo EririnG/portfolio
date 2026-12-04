@@ -1,1 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 216" role="img" aria-labelledby="t d"><title id="t">VIP 등급과 혜택</title><desc id="d">재화·아이템 사용 → VIP 경험치 적립 → 등급 확인 → 등급별 혜택 적용. 성장에 기여하는 행동과 등급에 따라 달라지는 혜택을 연결했다.</desc><rect width="480" height="216" rx="8" fill="#edf2ee"/><g font-family="system-ui, sans-serif"><text x="20" y="30" font-size="17" font-weight="700" fill="#184d38">VIP 등급과 혜택</text><text x="25" y="68" font-size="15" fill="#486652">01</text><text x="66" y="68" font-size="19" fill="#202b24">재화·아이템 사용</text><path d="M32 74v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="109" font-size="15" fill="#486652">02</text><text x="66" y="109" font-size="19" fill="#202b24">VIP 경험치 적립</text><path d="M32 115v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="150" font-size="15" fill="#486652">03</text><text x="66" y="150" font-size="19" fill="#202b24">등급 확인</text><path d="M32 156v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="191" font-size="15" fill="#486652">04</text><text x="66" y="191" font-size="19" fill="#202b24">등급별 혜택 적용</text></g></svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb" /></marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea7317" /></marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669" /></marker>
+    <style>
+      .lane{fill:#f9fafb;stroke:#eef2f7;stroke-width:1;}
+      .glab{font:700 14px sans-serif;fill:#334155;}
+      .gsub{font:400 10.5px sans-serif;fill:#94a3b8;}
+      .bt{font:700 13px sans-serif;fill:#0f172a;}
+      .bd{font:400 10.5px sans-serif;fill:#475569;}
+      .req{stroke:#2563eb;stroke-width:1.7;fill:none;}
+      .bg{stroke:#ea7317;stroke-width:1.7;fill:none;}
+      .grn{stroke:#059669;stroke-width:1.7;fill:none;}
+      .al{font:600 10px sans-serif;}
+      .note{font:400 11px sans-serif;fill:#64748b;}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="700" fill="#ffffff" />
+
+  
+  <text x="36" y="42" font-size="22" font-weight="800" fill="#0f172a">VIP 시스템 — 전체 구조와 흐름</text>
+  <text x="36" y="63" font-size="11.5" fill="#64748b">등급·포인트·콘텐츠 혜택·자동 버프의 요청과 반영 흐름</text>
+
+  
+  <g transform="translate(766,34)">
+    <line x1="0" y1="8" x2="24" y2="8" class="req" /><text x="30" y="12" class="al" fill="#475569">요청 / 응답</text>
+    <line x1="110" y1="8" x2="134" y2="8" class="bg" /><text x="140" y="12" class="al" fill="#475569">DB 왕복(SP)</text>
+    <line x1="244" y1="8" x2="268" y2="8" class="grn" /><text x="274" y="12" class="al" fill="#475569">혜택 적용</text>
+    <circle cx="364" cy="8" r="8" fill="#1e293b" /><text x="364" y="12" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="378" y="12" class="al" fill="#475569">단계</text>
+  </g>
+  <line x1="36" y1="76" x2="1244" y2="76" stroke="#e5e9f0" stroke-width="1.2" />
+
+  
+  <rect class="lane" x="150" y="92" width="1094" height="116" rx="10" />
+  <rect class="lane" x="150" y="224" width="1094" height="116" rx="10" />
+  <rect class="lane" x="150" y="356" width="1094" height="116" rx="10" />
+  <rect class="lane" x="150" y="488" width="1094" height="116" rx="10" />
+
+  
+  <text class="glab" x="34" y="146">클라이언트</text><text class="gsub" x="34" y="162">요청 · 표시</text>
+  <text class="glab" x="34" y="278">게임 서버</text><text class="gsub" x="34" y="294">사전 검증</text>
+  <text class="glab" x="34" y="410">공용 DB · SP</text><text class="gsub" x="34" y="426">최종 판정</text>
+  <text class="glab" x="34" y="542">VIP 혜택</text><text class="gsub" x="34" y="558">보상</text>
+
+  
+  <rect x="172" y="108" width="226" height="88" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+  <text class="bt" x="188" y="134">요청 · 등록 · 결제</text>
+  <text class="bd" x="188" y="155">자동버프 ON/OFF 등록</text>
+  <text class="bd" x="188" y="172">즉시완료권 · 결제 요청</text>
+  <text class="bd" x="188" y="189">등록 요청</text>
+
+  <rect x="961" y="108" width="226" height="88" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+  <text class="bt" x="977" y="134">결과 응답 반영</text>
+  <text class="bd" x="977" y="155">VIP 상태 · 슬롯 표시 갱신</text>
+  <text class="bd" x="977" y="172">등급 표시</text>
+  <text class="bd" x="977" y="189">성공 응답만 반영</text>
+
+  
+  <rect x="172" y="240" width="226" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="188" y="266">요청 처리 · 사전 검증</text>
+  <text class="bd" x="188" y="287">이용 가능 상태</text>
+  <text class="bd" x="188" y="304">슬롯 상태 확인</text>
+  <text class="bd" x="188" y="321" fill="#047857" font-weight="700">처리 요청 전달</text>
+
+  <rect x="435" y="240" width="226" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="451" y="266">인메모리 상태</text>
+  <text class="bd" x="451" y="287">VIP 레벨 · 포인트</text>
+  <text class="bd" x="451" y="304">콘텐츠 사용 횟수</text>
+  <text class="bd" x="451" y="321">자동버프 슬롯</text>
+
+  <rect x="698" y="240" width="226" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="714" y="266">보상 계산</text>
+  <text class="bd" x="714" y="287">경험치 → 레벨 환산</text>
+  <text class="bd" x="714" y="304">해금 슬롯 수 산출</text>
+  <text class="bd" x="714" y="321">레벨 상한 적용</text>
+
+  
+  <g>
+    <path d="M172,386 a113,8 0 0,1 226,0 l0,72 a113,8 0 0,1 -226,0 z" fill="#fff7e6" stroke="#d97706" stroke-width="1.5" />
+    <ellipse cx="285" cy="386" rx="113" ry="8" fill="#fffdf5" stroke="#d97706" stroke-width="1.5" />
+    <rect x="320" y="379" width="72" height="15" rx="7.5" fill="#d97706" /><text x="356" y="391" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">최종 판정</text>
+    <text class="bt" x="188" y="416">공용 DB · 저장 프로시저</text>
+    <text class="bd" x="188" y="434">차감·적립·리셋을 판정·실행</text>
+    <text class="bd" x="188" y="451">갱신 시각 기준 통일</text>
+  </g>
+
+  <rect x="435" y="372" width="226" height="88" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+  <text class="bt" x="451" y="398">결제 반영 (SP)</text>
+  <text class="bd" x="451" y="419">경험치 · 포인트 적립</text>
+  <text class="bd" x="451" y="436">최대 레벨 후엔 포인트만</text>
+
+  <rect x="698" y="372" width="226" height="88" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+  <text class="bt" x="714" y="398">사용 횟수 리셋 (SP)</text>
+  <text class="bd" x="714" y="419">매일 정해진 시각</text>
+  <text class="bd" x="714" y="436">횟수 갱신</text>
+
+  <rect x="961" y="372" width="226" height="88" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+  <text class="bt" x="977" y="398">소모 검증 (SP)</text>
+  <text class="bd" x="977" y="419">보유 · 상한 검사</text>
+  <text class="bd" x="977" y="436">사용 결과 확인</text>
+
+  
+  <rect x="172" y="504" width="226" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="188" y="530">성장 보너스</text>
+  <text class="bd" x="188" y="551">경험치 · 드랍 · 보상 배수</text>
+  <text class="bd" x="188" y="568">레벨별 적용</text>
+
+  <rect x="435" y="504" width="226" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="451" y="530">자동버프 슬롯</text>
+  <text class="bd" x="451" y="551">해금 수 = 레벨</text>
+  <text class="bd" x="451" y="568">상한 초과 시 거부</text>
+
+  <rect x="698" y="504" width="226" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="714" y="530">일일 포인트 · 레벨업</text>
+  <text class="bd" x="714" y="551">경험치 → 레벨 (안 내려감)</text>
+  <text class="bd" x="714" y="568">사용 횟수 상한 증가</text>
+
+  <rect x="961" y="504" width="226" height="88" rx="9" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5" />
+  <text class="bt" x="977" y="530">확장 기능</text>
+  <text class="bd" x="977" y="551">채팅 등급 표시</text>
+  <text class="bd" x="977" y="568">인벤토리 확장</text>
+
+  
+  
+  <path class="req" d="M272,196 L272,240" marker-end="url(#aBlue)" />
+  <circle cx="293" cy="212" r="9" fill="#1e293b" /><text x="293" y="216" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text class="al" x="307" y="216" fill="#2563eb">요청</text>
+
+  
+  <path class="req" d="M320,240 L320,216 L1074,216 L1074,196" marker-end="url(#aBlue)" />
+  <circle cx="676" cy="202" r="9" fill="#1e293b" /><text x="676" y="206" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <text class="al" x="690" y="206" fill="#2563eb">결과 응답</text>
+
+  
+  <path class="bg" d="M248,328 L248,386" marker-end="url(#aOrange)" />
+  <circle cx="269" cy="350" r="9" fill="#1e293b" /><text x="269" y="354" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text class="al" x="283" y="354" fill="#ea7317">검증 통과 → DB</text>
+
+  
+  <path class="bg" d="M398,416 L435,416" marker-end="url(#aOrange)" />
+  <path class="bg" d="M661,416 L698,416" marker-end="url(#aOrange)" />
+  <path class="bg" d="M924,416 L961,416" marker-end="url(#aOrange)" />
+  <circle cx="416" cy="398" r="9" fill="#1e293b" /><text x="416" y="402" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+
+  
+  <path class="grn" d="M310,460 L310,504" marker-end="url(#aGreen)" />
+  <circle cx="331" cy="476" r="9" fill="#1e293b" /><text x="331" y="480" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text class="al" x="345" y="480" fill="#059669">성공 응답 후 적용</text>
+
+  
+  <text class="note" x="36" y="644">요청 처리 결과에 맞춰 등급과 포인트, 사용 횟수, 자동 버프 혜택을 반영한다.</text>
+</svg>

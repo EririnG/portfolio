@@ -1,1 +1,148 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 216" role="img" aria-labelledby="t d"><title id="t">버프 아이템 자동 사용</title><desc id="d">자동 사용 요청 → 사용 처리 → 효과 반영 확인 → 다음 사용 여부 판단. 사용 요청을 보낸 시점과 효과가 반영된 시점을 구분한다.</desc><rect width="480" height="216" rx="8" fill="#edf2ee"/><g font-family="system-ui, sans-serif"><text x="20" y="30" font-size="17" font-weight="700" fill="#184d38">버프 아이템 자동 사용</text><text x="25" y="68" font-size="15" fill="#486652">01</text><text x="66" y="68" font-size="19" fill="#202b24">자동 사용 요청</text><path d="M32 74v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="109" font-size="15" fill="#486652">02</text><text x="66" y="109" font-size="19" fill="#202b24">사용 처리</text><path d="M32 115v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="150" font-size="15" fill="#486652">03</text><text x="66" y="150" font-size="19" fill="#202b24">효과 반영 확인</text><path d="M32 156v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="191" font-size="15" fill="#486652">04</text><text x="66" y="191" font-size="19" fill="#202b24">다음 사용 여부 판단</text></g></svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb" /></marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea7317" /></marker>
+    <marker id="aPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9333ea" /></marker>
+    <style>
+      .lane{fill:#f9fafb;stroke:#eef2f7;stroke-width:1;}
+      .glab{font:700 14px sans-serif;fill:#334155;}
+      .gsub{font:400 10.5px sans-serif;fill:#94a3b8;}
+      .bt{font:700 13px sans-serif;fill:#0f172a;}
+      .bd{font:400 10.5px sans-serif;fill:#475569;}
+      .req{stroke:#2563eb;stroke-width:1.7;fill:none;}
+      .bg{stroke:#ea7317;stroke-width:1.7;fill:none;}
+      .pur{stroke:#9333ea;stroke-width:1.7;fill:none;}
+      .dash{stroke-dasharray:6 4;}
+      .al{font:600 10px sans-serif;}
+      .note{font:400 11px sans-serif;fill:#64748b;}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="700" fill="#ffffff" />
+
+  
+  <text x="36" y="42" font-size="22" font-weight="800" fill="#0f172a">버프 아이템 과다 소모: 사용 요청과 효과 반영의 시차</text>
+  <text x="36" y="63" font-size="11.5" fill="#64748b">아이템 사용 요청과 버프 효과가 화면에 반영되는 시점은 다를 수 있다.</text>
+
+  
+  <g transform="translate(726,34)">
+    <line x1="0" y1="8" x2="24" y2="8" class="req" /><text x="30" y="12" class="al" fill="#475569">요청 경로</text>
+    <line x1="108" y1="8" x2="132" y2="8" class="bg" /><text x="138" y="12" class="al" fill="#475569">효과 적용</text>
+    <line x1="268" y1="8" x2="292" y2="8" class="req dash" /><text x="298" y="12" class="al" fill="#475569">상태 확인</text>
+    <circle cx="400" cy="8" r="8" fill="#1e293b" /><text x="400" y="12" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="414" y="12" class="al" fill="#475569">처리 순서</text>
+  </g>
+  <line x1="36" y1="76" x2="1244" y2="76" stroke="#e5e9f0" stroke-width="1.2" />
+
+  
+  <rect class="lane" x="150" y="92" width="1094" height="116" rx="10" />
+  <rect class="lane" x="150" y="224" width="1094" height="116" rx="10" />
+  <rect class="lane" x="150" y="356" width="1094" height="116" rx="10" />
+  <rect class="lane" x="150" y="488" width="1094" height="116" rx="10" />
+
+  
+  <text class="glab" x="34" y="146">클라이언트</text><text class="gsub" x="34" y="162">자동사냥</text>
+  <text class="glab" x="34" y="278">게임 서버</text><text class="gsub" x="34" y="294">요청 처리</text>
+  <text class="glab" x="34" y="410">사용 결과 처리</text><text class="gsub" x="34" y="426">버프 실제 적용</text>
+  <text class="glab" x="34" y="542">버프 상태</text><text class="gsub" x="34" y="558">상태 관리</text>
+
+  
+  <rect x="172" y="108" width="226" height="88" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+  <rect x="330" y="100" width="40" height="15" rx="7.5" fill="#dc2626" /><text x="350" y="112" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">확인</text>
+  <text class="bt" x="188" y="134">자동사냥 · 자동 사용</text>
+  <text class="bd" x="188" y="155">일정 주기로 아이템 사용</text>
+  <text class="bd" x="188" y="172">사용 대상 확인</text>
+  <text class="bd" x="188" y="189">대상 목록 처리</text>
+
+  <rect x="698" y="108" width="226" height="88" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+  <text class="bt" x="714" y="134">재사용 여부 판단</text>
+  <text class="bd" x="714" y="155">현재 상태 확인</text>
+  <text class="bd" x="714" y="172">적용 여부 확인</text>
+  <text class="bd" x="714" y="189">→ 다음 판단</text>
+
+  
+  <rect x="172" y="240" width="226" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="188" y="266">사용 요청 수신</text>
+  <text class="bd" x="188" y="287">사용 조건 확인</text>
+  <text class="bd" x="188" y="304">요청 전달</text>
+
+  <rect x="698" y="240" width="226" height="88" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" />
+  <text class="bt" x="714" y="266">버프 상태 조회 수신</text>
+  <text class="bd" x="714" y="287">현재 상태 응답</text>
+  <text class="bd" x="714" y="304" fill="#b45309" font-weight="700">조회 결과 전달</text>
+
+  
+  <rect x="172" y="372" width="226" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="188" y="398">소모 검증 응답</text>
+  <text class="bd" x="188" y="419">사용 결과 반영</text>
+  <text class="bd" x="188" y="436">→ 사용 처리</text>
+
+  <rect x="435" y="372" width="226" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="451" y="398">아이템 사용 → 타이머 버프</text>
+  <text class="bd" x="451" y="419">타이머 버프 등록 요청</text>
+  <text class="bd" x="451" y="436">→ 등록 응답</text>
+
+  <rect x="698" y="372" width="226" height="88" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+  <text class="bt" x="714" y="398">버프 상태 반영</text>
+  <text class="bd" x="714" y="419">적용 결과 확인</text>
+  <text class="bd" x="714" y="436" fill="#b45309" font-weight="700">표시 상태 갱신</text>
+
+  
+  <g>
+    <path d="M172,502 a113,8 0 0,1 226,0 l0,72 a113,8 0 0,1 -226,0 z" fill="#fff7e6" stroke="#d97706" stroke-width="1.5" />
+    <ellipse cx="285" cy="502" rx="113" ry="8" fill="#fffdf5" stroke="#d97706" stroke-width="1.5" />
+    <text class="bt" x="188" y="532">버프 상태 관리</text>
+    <text class="bd" x="188" y="550">효과별 상태 확인</text>
+    <text class="bd" x="188" y="567">등록 결과 확인</text>
+  </g>
+
+  <rect x="435" y="504" width="226" height="88" rx="9" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5" />
+  <text class="bt" x="451" y="528">다른 버프 효과</text>
+  <text class="bd" x="451" y="546">효과 등록</text>
+  <text class="bd" x="451" y="563">적용 상태 확인</text>
+  <text class="bd" x="451" y="580">개별 효과 관리</text>
+
+  <rect x="698" y="504" width="226" height="88" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" />
+  <text class="bt" x="714" y="528" fill="#b91c1c">확인: 소모 결과</text>
+  <text class="bd" x="714" y="546">사용 내역 확인</text>
+  <text class="bd" x="714" y="563">효과 반영 여부 확인</text>
+  <text class="bd" x="714" y="580">소모 결과 대조</text>
+
+  
+  
+  <path class="req" d="M258,196 L258,240" marker-end="url(#aBlue)" />
+  <circle cx="240" cy="212" r="9" fill="#1e293b" /><text x="240" y="216" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text class="al" x="186" y="216" fill="#2563eb">사용 요청</text>
+
+  
+  <path class="req" d="M300,196 L300,216 L810,216 L810,240" marker-end="url(#aBlue)" />
+  <circle cx="540" cy="203" r="9" fill="#1e293b" /><text x="540" y="207" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text class="al" x="554" y="207" fill="#2563eb">상태 조회</text>
+
+  
+  <path class="req" d="M868,240 L868,196" marker-end="url(#aBlue)" />
+  <text class="al" x="882" y="222" fill="#2563eb">조회 결과</text>
+
+  
+  <path class="bg" d="M234,328 L234,372" marker-end="url(#aOrange)" />
+  <circle cx="216" cy="350" r="9" fill="#1e293b" /><text x="216" y="354" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text class="al" x="186" y="346" fill="#ea7317">DB 왕복</text>
+  <path class="bg" d="M398,416 L435,416" marker-end="url(#aOrange)" />
+  <path class="bg" d="M661,416 L698,416" marker-end="url(#aOrange)" />
+
+  
+  <path class="bg" d="M780,460 L780,482 L300,482 L300,502" marker-end="url(#aOrange)" />
+  <circle cx="540" cy="471" r="9" fill="#1e293b" /><text x="540" y="475" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text class="al" x="554" y="475" fill="#ea7317">슬롯 등록</text>
+
+  
+  <path class="req dash" d="M884,372 L884,328" marker-end="url(#aBlue)" />
+  <text class="al" x="898" y="354" fill="#2563eb">효과 상태</text>
+
+  
+  <path class="pur" d="M435,548 L398,548" marker-end="url(#aPurple)" />
+  <text class="al" x="432" y="538" fill="#9333ea" text-anchor="end">효과 등록</text>
+
+  
+  <text class="note" x="36" y="644">아이템 사용 요청과 효과 반영에는 시차가 있다. 과다 소모를 조사할 때는 사용 내역과 효과 반영 시점을 함께 확인한다.</text>
+</svg>

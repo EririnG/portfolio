@@ -1,1 +1,168 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 216" role="img" aria-labelledby="t d"><title id="t">아이템몰 구매 흐름</title><desc id="d">상품 선택 → 구매 조건 확인 → 결제 결과 확인 → 상품 수령 확인. 결제 완료와 상품 수령은 별도로 확인한다.</desc><rect width="480" height="216" rx="8" fill="#edf2ee"/><g font-family="system-ui, sans-serif"><text x="20" y="30" font-size="17" font-weight="700" fill="#184d38">아이템몰 구매 흐름</text><text x="25" y="68" font-size="15" fill="#486652">01</text><text x="66" y="68" font-size="19" fill="#202b24">상품 선택</text><path d="M32 74v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="109" font-size="15" fill="#486652">02</text><text x="66" y="109" font-size="19" fill="#202b24">구매 조건 확인</text><path d="M32 115v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="150" font-size="15" fill="#486652">03</text><text x="66" y="150" font-size="19" fill="#202b24">결제 결과 확인</text><path d="M32 156v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="191" font-size="15" fill="#486652">04</text><text x="66" y="191" font-size="19" fill="#202b24">상품 수령 확인</text></g></svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 860" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb" /></marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea7317" /></marker>
+    <marker id="aPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9333ea" /></marker>
+    <marker id="aGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8" /></marker>
+    <style>
+      .lane{fill:#f9fafb;stroke:#eef2f7;stroke-width:1;}
+      .glab{font:700 14px sans-serif;fill:#334155;}
+      .gsub{font:400 10.5px sans-serif;fill:#94a3b8;}
+      .bt{font:700 13px sans-serif;fill:#0f172a;}
+      .bd{font:400 10.5px sans-serif;fill:#475569;}
+      .req{stroke:#2563eb;stroke-width:1.7;fill:none;}
+      .bg{stroke:#ea7317;stroke-width:1.7;fill:none;}
+      .pur{stroke:#9333ea;stroke-width:1.7;fill:none;}
+      .gray{stroke:#94a3b8;stroke-width:1.6;fill:none;}
+      .dash{stroke-dasharray:6 4;}
+      .al{font:600 10px sans-serif;}
+      .note{font:400 11px sans-serif;fill:#64748b;}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1300" height="860" fill="#ffffff" />
+
+  
+  <text x="36" y="42" font-size="22" font-weight="800" fill="#0f172a">아이템몰 · 결제 — 전체 구조와 흐름</text>
+  <text x="36" y="63" font-size="11.5" fill="#64748b">상품 선택 → 구매 조건 확인 → 결제 결과 확인 → 상품 수령 및 연계 혜택 반영</text>
+
+  
+  <g transform="translate(712,30)">
+    <line x1="0" y1="8" x2="22" y2="8" class="req" /><text x="28" y="12" class="al" fill="#475569">요청·응답</text>
+    <line x1="92" y1="8" x2="114" y2="8" class="bg" /><text x="120" y="12" class="al" fill="#475569">결제·DB 왕복</text>
+    <line x1="214" y1="8" x2="236" y2="8" class="pur" /><text x="242" y="12" class="al" fill="#475569">후처리</text>
+    <line x1="300" y1="8" x2="322" y2="8" class="gray dash" /><text x="328" y="12" class="al" fill="#475569">상품 로드</text>
+    <circle cx="404" cy="8" r="8" fill="#1e293b" /><text x="404" y="12" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="418" y="12" class="al" fill="#475569">단계</text>
+  </g>
+  <line x1="36" y1="76" x2="1264" y2="76" stroke="#e5e9f0" stroke-width="1.2" />
+
+  
+  <rect class="lane" x="150" y="100" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="236" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="372" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="508" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="644" width="1120" height="120" rx="10" />
+
+  
+  <text class="glab" x="34" y="155">클라이언트</text><text class="gsub" x="34" y="171">상품 구매</text>
+  <text class="glab" x="34" y="291">게임 서버</text><text class="gsub" x="34" y="307">검증·반영</text>
+  <text class="glab" x="34" y="427">구매 처리</text><text class="gsub" x="34" y="443">데이터 연동</text>
+  <text class="glab" x="34" y="563">구매 데이터</text><text class="gsub" x="34" y="579">판정·지급</text>
+  <text class="glab" x="34" y="699">외부 결제</text><text class="gsub" x="34" y="715">플랫폼 API</text>
+
+  
+  <rect x="168" y="116" width="200" height="88" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+  <text class="bt" x="184" y="142">상품 보기 · 구매 요청</text>
+  <text class="bd" x="184" y="162">상품·수량·가격 선택</text>
+  <text class="bd" x="184" y="178">구매 요청 전송</text>
+
+  <rect x="1064" y="116" width="200" height="88" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+  <text class="bt" x="1080" y="142">구매 결과 수신</text>
+  <text class="bd" x="1080" y="162">성공 / 실패 표시</text>
+  <text class="bd" x="1080" y="178">아이템은 우편으로 수령</text>
+
+  
+  <rect x="168" y="252" width="200" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="184" y="278">상품 카탈로그</text>
+  <text class="bd" x="184" y="298">상품 설명</text>
+  <text class="bd" x="184" y="314">가격·상품 정보</text>
+
+  <rect x="392" y="252" width="200" height="88" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" />
+  <text class="bt" x="408" y="278">구매 사전 검증</text>
+  <text class="bd" x="408" y="298">잔액·가격·구매제한</text>
+  <text class="bd" x="408" y="314">구매 가능 상태</text>
+  <text class="bd" x="408" y="330">거래 조건 확인</text>
+
+  <rect x="1064" y="252" width="200" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="1080" y="278">결과 반영</text>
+  <text class="bd" x="1080" y="298">잔액 동기화·구매이력</text>
+  <text class="bd" x="1080" y="314">로그 기록 → 클라 응답</text>
+
+  
+  <rect x="616" y="388" width="200" height="88" rx="9" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5" />
+  <text class="bt" x="632" y="414">구매 오케스트레이션</text>
+  <text class="bd" x="632" y="434">구매가능 재검증</text>
+  <text class="bd" x="632" y="450">결제 결과 확인</text>
+
+  <rect x="840" y="388" width="200" height="88" rx="9" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5" />
+  <text class="bt" x="856" y="414">결제 후처리</text>
+  <text class="bd" x="856" y="434">VIP 적립 · 적립 이벤트</text>
+  <text class="bd" x="856" y="450">타임딜 트리거</text>
+
+  
+  <g>
+    <path d="M616,534 a100,8 0 0,1 200,0 l0,66 a100,8 0 0,1 -200,0 z" fill="#fff7e6" stroke="#d97706" stroke-width="1.5" />
+    <ellipse cx="716" cy="534" rx="100" ry="8" fill="#fffdf5" stroke="#d97706" stroke-width="1.5" />
+    <rect x="742" y="520" width="70" height="16" rx="8" fill="#b45309" /><text x="777" y="532" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">최종 판정</text>
+    <text class="bt" x="632" y="562">구매 데이터</text>
+    <text class="bd" x="632" y="582">구매가능 재검증</text>
+    <text class="bd" x="632" y="598">결제 내역 반영</text>
+  </g>
+
+  <rect x="1064" y="524" width="200" height="88" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+  <text class="bt" x="1080" y="550">아이템 지급(계정몰·우편)</text>
+  <text class="bd" x="1080" y="570">상품 → 아이템 전개</text>
+  <text class="bd" x="1080" y="586" fill="#b45309" font-weight="700">인벤토리 직접 지급 아님</text>
+  <text class="bd" x="1080" y="602">지급 결과 확인</text>
+
+  
+  <rect x="168" y="660" width="200" height="88" rx="9" fill="#fef2f2" stroke="#f87171" stroke-width="1.5" />
+  <rect x="300" y="652" width="52" height="15" rx="7.5" fill="#dc2626" /><text x="326" y="664" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">조회</text>
+  <text class="bt" x="184" y="686">상품 가격·식별자 원천</text>
+  <text class="bd" x="184" y="706">상품 정보 조회</text>
+  <text class="bd" x="184" y="722">카탈로그 반영</text>
+
+  <rect x="840" y="660" width="200" height="88" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" />
+  <text class="bt" x="856" y="686">외부 결제 플랫폼 API</text>
+  <text class="bd" x="856" y="706">결제 서비스 연동</text>
+  <text class="bd" x="856" y="722">결제 결과 확인</text>
+
+  
+  <path class="gray dash" d="M268,660 L268,340" marker-end="url(#aGray)" />
+  <text class="al" x="256" y="498" fill="#94a3b8" text-anchor="end">상품 로드</text>
+  <text class="al" x="256" y="512" fill="#94a3b8" text-anchor="end">(기동)</text>
+
+  
+  
+  <path class="req" d="M268,204 L268,228 L492,228 L492,252" marker-end="url(#aBlue)" />
+  <circle cx="356" cy="216" r="9" fill="#1e293b" /><text x="356" y="220" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text class="al" x="370" y="220" fill="#2563eb">구매 요청</text>
+
+  
+  <path class="req" d="M492,340 L492,364 L616,364 L616,388" marker-end="url(#aBlue)" />
+  <circle cx="536" cy="352" r="9" fill="#1e293b" /><text x="536" y="356" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text class="al" x="550" y="356" fill="#2563eb">검증 통과</text>
+
+  
+  <path class="bg" d="M716,476 L716,524" marker-end="url(#aOrange)" />
+  <circle cx="696" cy="500" r="9" fill="#1e293b" /><text x="696" y="504" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text class="al" x="682" y="504" fill="#ea7317" text-anchor="end">소모·판정</text>
+
+  
+  <path class="bg" d="M780,604 L780,632 L940,632 L940,660" marker-end="url(#aOrange)" />
+  <circle cx="860" cy="620" r="9" fill="#1e293b" /><text x="860" y="624" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text class="al" x="874" y="624" fill="#ea7317">실 결제</text>
+
+  
+  <path class="bg" d="M816,568 L1064,568" marker-end="url(#aOrange)" />
+  <circle cx="932" cy="556" r="9" fill="#1e293b" /><text x="932" y="560" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <text class="al" x="946" y="560" fill="#ea7317">지급</text>
+
+  
+  <path class="pur" d="M816,432 L840,432" marker-end="url(#aPurple)" />
+  <circle cx="828" cy="414" r="9" fill="#1e293b" /><text x="828" y="418" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+
+  
+  <path class="pur" d="M940,388 L940,364 L1164,364" />
+
+  
+  <path class="bg" d="M1164,524 L1164,340" marker-end="url(#aOrange)" />
+  <path class="req" d="M1164,252 L1164,204" marker-end="url(#aBlue)" />
+  <circle cx="1146" cy="432" r="9" fill="#1e293b" /><text x="1146" y="436" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+  <text class="al" x="1132" y="436" fill="#ea7317" text-anchor="end">결과 반영·응답</text>
+
+  
+  <text class="note" x="36" y="804">구매 요청을 확인한 뒤 결제 결과와 상품 수령 결과를 각각 반영한다.</text>
+  <text class="note" x="36" y="824">구매 결과는 상품 수령뿐 아니라 VIP와 이벤트 진행도에도 연결된다.</text>
+</svg>

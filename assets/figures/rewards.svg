@@ -1,1 +1,172 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 216" role="img" aria-labelledby="t d"><title id="t">이벤트 종료 보상</title><desc id="d">이벤트 종료 → 미수령 대상 확인 → 지급 작업 분할 → 대상별 보상 지급. 같은 시점에 모두 처리하지 않아도 미수령 보상을 지급할 수 있다.</desc><rect width="480" height="216" rx="8" fill="#edf2ee"/><g font-family="system-ui, sans-serif"><text x="20" y="30" font-size="17" font-weight="700" fill="#184d38">이벤트 종료 보상</text><text x="25" y="68" font-size="15" fill="#486652">01</text><text x="66" y="68" font-size="19" fill="#202b24">이벤트 종료</text><path d="M32 74v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="109" font-size="15" fill="#486652">02</text><text x="66" y="109" font-size="19" fill="#202b24">미수령 대상 확인</text><path d="M32 115v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="150" font-size="15" fill="#486652">03</text><text x="66" y="150" font-size="19" fill="#202b24">지급 작업 분할</text><path d="M32 156v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="191" font-size="15" fill="#486652">04</text><text x="66" y="191" font-size="19" fill="#202b24">대상별 보상 지급</text></g></svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 860" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb" /></marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea7317" /></marker>
+    <marker id="aPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9333ea" /></marker>
+    <marker id="aGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8" /></marker>
+    <style>
+      .lane{fill:#f9fafb;stroke:#eef2f7;stroke-width:1;}
+      .glab{font:700 14px sans-serif;fill:#334155;}
+      .gsub{font:400 10.5px sans-serif;fill:#94a3b8;}
+      .bt{font:700 13px sans-serif;fill:#0f172a;}
+      .bd{font:400 10.5px sans-serif;fill:#475569;}
+      .req{stroke:#2563eb;stroke-width:1.7;fill:none;}
+      .bg{stroke:#ea7317;stroke-width:1.7;fill:none;}
+      .pur{stroke:#9333ea;stroke-width:1.7;fill:none;}
+      .gray{stroke:#94a3b8;stroke-width:1.6;fill:none;}
+      .dash{stroke-dasharray:6 4;}
+      .al{font:600 10px sans-serif;}
+      .note{font:400 11px sans-serif;fill:#64748b;}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1300" height="860" fill="#ffffff" />
+
+  
+  <text x="36" y="42" font-size="22" font-weight="800" fill="#0f172a">누적과금 — 적립 · 구간 보상 구조</text>
+  <text x="36" y="63" font-size="11.5" fill="#64748b">구매 금액 누적 → 구간 달성 → 보상 수령</text>
+
+  
+  <g transform="translate(700,30)">
+    <line x1="0" y1="8" x2="22" y2="8" class="req" /><text x="28" y="12" class="al" fill="#475569">요청·응답</text>
+    <line x1="92" y1="8" x2="114" y2="8" class="bg" /><text x="120" y="12" class="al" fill="#475569">적립·판정</text>
+    <line x1="194" y1="8" x2="216" y2="8" class="pur" /><text x="222" y="12" class="al" fill="#475569">보상 지급</text>
+    <line x1="298" y1="8" x2="320" y2="8" class="gray dash" /><text x="326" y="12" class="al" fill="#475569">자동·보조</text>
+    <circle cx="402" cy="8" r="8" fill="#1e293b" /><text x="402" y="12" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="416" y="12" class="al" fill="#475569">단계</text>
+  </g>
+  <line x1="36" y1="76" x2="1264" y2="76" stroke="#e5e9f0" stroke-width="1.2" />
+
+  
+  <rect class="lane" x="150" y="100" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="236" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="372" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="508" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="644" width="1120" height="120" rx="10" />
+
+  
+  <text class="glab" x="34" y="155">클라이언트</text><text class="gsub" x="34" y="171">수령·조회</text>
+  <text class="glab" x="34" y="291">게임 서버</text><text class="gsub" x="34" y="307">적립·검증</text>
+  <text class="glab" x="34" y="427">적립 처리</text><text class="gsub" x="34" y="443">데이터 연동</text>
+  <text class="glab" x="34" y="563">진행도 저장</text><text class="gsub" x="34" y="579">누적·판정</text>
+  <text class="glab" x="34" y="699">지급 · 외부</text><text class="gsub" x="34" y="715">우편·보정</text>
+
+  
+  <rect x="168" y="116" width="200" height="88" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+  <text class="bt" x="184" y="142">보상 수령 · 사이클 요청</text>
+  <text class="bd" x="184" y="162">진행도 조회</text>
+  <text class="bd" x="184" y="178">적립은 요청 불필요</text>
+
+  <rect x="1064" y="116" width="200" height="88" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+  <text class="bt" x="1080" y="142">결과 수신</text>
+  <text class="bd" x="1080" y="162">누적·해금 레벨 표시</text>
+  <text class="bd" x="1080" y="178">보상은 우편으로 수령</text>
+
+  
+  <rect x="168" y="252" width="200" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="184" y="278">결제 결과 확인</text>
+  <text class="bd" x="184" y="298">구매금액 자동 적립</text>
+  <text class="bd" x="184" y="314">적립 처리 시작</text>
+
+  <rect x="392" y="252" width="200" height="88" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" />
+  <text class="bt" x="408" y="278">수령 · 사이클 검증</text>
+  <text class="bd" x="408" y="298">진행도 캐시 비교</text>
+  <text class="bd" x="408" y="314">중복·미도달·전투중</text>
+  <text class="bd" x="408" y="330">통과분만 DB로</text>
+
+  <rect x="1064" y="252" width="200" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="1080" y="278">결과 반영</text>
+  <text class="bd" x="1080" y="298">진행도 캐시 갱신</text>
+  <text class="bd" x="1080" y="314">해금·수령 → 클라 push</text>
+
+  
+  <rect x="616" y="388" width="200" height="88" rx="9" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5" />
+  <text class="bt" x="632" y="414">진행도 처리</text>
+  <text class="bd" x="632" y="434">적립 · 조회 · 수령</text>
+  <text class="bd" x="632" y="450">사이클 · 자동수령</text>
+
+  
+  <g>
+    <path d="M616,534 a100,8 0 0,1 200,0 l0,66 a100,8 0 0,1 -200,0 z" fill="#fff7e6" stroke="#d97706" stroke-width="1.5" />
+    <ellipse cx="716" cy="534" rx="100" ry="8" fill="#fffdf5" stroke="#d97706" stroke-width="1.5" />
+    <rect x="738" y="520" width="74" height="16" rx="8" fill="#b45309" /><text x="775" y="532" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">적립 이력</text>
+    <text class="bt" x="632" y="562">진행도 저장</text>
+    <text class="bd" x="632" y="582">누적액 += 구매금액</text>
+    <text class="bd" x="632" y="598">중복 적립 확인</text>
+  </g>
+
+  <rect x="840" y="524" width="200" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="856" y="548">구간 · 보상 모델</text>
+  <text class="bd" x="856" y="568">구간별 달성 기준</text>
+  <text class="bd" x="856" y="584">누적 ≥ 임계치 → 해금</text>
+  <text class="bd" x="856" y="600">레벨별 보상 정의</text>
+
+  
+  <rect x="168" y="660" width="200" height="88" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+  <text class="bt" x="184" y="686">자동수령 (서버 주도)</text>
+  <text class="bd" x="184" y="706">미수령 보상 확인</text>
+  <text class="bd" x="184" y="722">지급 대상 분할 처리</text>
+
+  <rect x="616" y="660" width="200" height="88" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+  <text class="bt" x="632" y="686">진행도 확인</text>
+  <text class="bd" x="632" y="706">종료 이벤트 대상</text>
+  <text class="bd" x="632" y="722">최종 진행도 확인</text>
+
+  <rect x="1064" y="660" width="200" height="88" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+  <text class="bt" x="1080" y="684">계정몰(우편) 지급</text>
+  <text class="bd" x="1080" y="704">수동 = 기간 중 수령</text>
+  <text class="bd" x="1080" y="720">자동 = 종료 미수령 일괄</text>
+  <text class="bd" x="1080" y="736">수령 이력 기록</text>
+
+  
+  
+  <path class="bg" d="M268,340 L268,364 L700,364 L700,388" marker-end="url(#aOrange)" />
+  <circle cx="384" cy="352" r="9" fill="#1e293b" /><text x="384" y="356" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text class="al" x="398" y="356" fill="#ea7317">적립 (자동)</text>
+
+  
+  <path class="bg" d="M716,476 L716,524" marker-end="url(#aOrange)" />
+  <circle cx="696" cy="500" r="9" fill="#1e293b" /><text x="696" y="504" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text class="al" x="682" y="504" fill="#ea7317" text-anchor="end">누적·판정</text>
+
+  
+  <path class="gray" d="M816,560 L840,560" />
+
+  
+  <path class="gray dash" d="M616,548 C574,552 574,596 614,600" marker-end="url(#aGray)" />
+  <text class="al" x="566" y="566" fill="#94a3b8" text-anchor="end">사이클</text>
+  <text class="al" x="566" y="580" fill="#94a3b8" text-anchor="end">임계치 차감·반복</text>
+
+  
+  <path class="bg" d="M1040,560 L1164,560 L1164,340" marker-end="url(#aOrange)" />
+  <path class="req" d="M1164,252 L1164,204" marker-end="url(#aBlue)" />
+  <circle cx="1146" cy="452" r="9" fill="#1e293b" /><text x="1146" y="456" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text class="al" x="1132" y="456" fill="#ea7317" text-anchor="end">진행도 반영</text>
+
+  
+  <path class="req" d="M268,204 L268,228 L492,228 L492,252" marker-end="url(#aBlue)" />
+  <circle cx="356" cy="216" r="9" fill="#1e293b" /><text x="356" y="220" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text class="al" x="370" y="220" fill="#2563eb">수령·사이클</text>
+
+  
+  <path class="req" d="M492,340 L492,432 L616,432" marker-end="url(#aBlue)" />
+  <circle cx="474" cy="400" r="9" fill="#1e293b" /><text x="474" y="404" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <text class="al" x="460" y="404" fill="#2563eb" text-anchor="end">검증 → 판정</text>
+
+  
+  <path class="pur" d="M940,612 L940,636 L1164,636 L1164,660" marker-end="url(#aPurple)" />
+  <circle cx="1040" cy="624" r="9" fill="#1e293b" /><text x="1040" y="628" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+  <text class="al" x="1054" y="628" fill="#9333ea">우편 지급</text>
+
+  
+  <path class="gray dash" d="M268,660 L268,450 L616,450" marker-end="url(#aGray)" />
+  <text class="al" x="430" y="444" fill="#94a3b8">자동수령 큐</text>
+
+  
+  <path class="gray dash" d="M716,660 L716,614" marker-end="url(#aGray)" />
+  <text class="al" x="726" y="640" fill="#94a3b8">진행도 확인</text>
+
+  
+  <text class="note" x="36" y="804">구매 금액이 누적되어 구간 기준을 달성하면 해당 보상을 받을 수 있다.</text>
+  <text class="note" x="36" y="824">해금 보상은 계정몰(우편)로 수령한다 — 기간 중엔 수동, 종료 시엔 자동 일괄. 반복형은 최대 레벨 도달 시 임계치만큼 차감하고 다음 사이클로 넘어간다.</text>
+</svg>

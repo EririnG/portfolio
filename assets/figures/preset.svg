@@ -1,1 +1,156 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 216" role="img" aria-labelledby="t d"><title id="t">진형 프리셋</title><desc id="d">용병·위치 저장 → 프리셋 선택 → 현재 편성 가능 여부 확인 → 가능한 배치 적용. 능력치를 복사하지 않고 용병과 배치 위치를 저장한다.</desc><rect width="480" height="216" rx="8" fill="#edf2ee"/><g font-family="system-ui, sans-serif"><text x="20" y="30" font-size="17" font-weight="700" fill="#184d38">진형 프리셋</text><text x="25" y="68" font-size="15" fill="#486652">01</text><text x="66" y="68" font-size="19" fill="#202b24">용병·위치 저장</text><path d="M32 74v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="109" font-size="15" fill="#486652">02</text><text x="66" y="109" font-size="19" fill="#202b24">프리셋 선택</text><path d="M32 115v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="150" font-size="15" fill="#486652">03</text><text x="66" y="150" font-size="19" fill="#202b24">현재 편성 가능 여부 확인</text><path d="M32 156v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="191" font-size="15" fill="#486652">04</text><text x="66" y="191" font-size="19" fill="#202b24">가능한 배치 적용</text></g></svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 860" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb" /></marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea7317" /></marker>
+    <marker id="aPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9333ea" /></marker>
+    <marker id="aGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8" /></marker>
+    <style>
+      .lane{fill:#f9fafb;stroke:#eef2f7;stroke-width:1;}
+      .glab{font:700 14px sans-serif;fill:#334155;}
+      .gsub{font:400 10.5px sans-serif;fill:#94a3b8;}
+      .bt{font:700 13px sans-serif;fill:#0f172a;}
+      .bd{font:400 10.5px sans-serif;fill:#475569;}
+      .req{stroke:#2563eb;stroke-width:1.7;fill:none;}
+      .bg{stroke:#ea7317;stroke-width:1.7;fill:none;}
+      .pur{stroke:#9333ea;stroke-width:1.7;fill:none;}
+      .gray{stroke:#94a3b8;stroke-width:1.6;fill:none;}
+      .dash{stroke-dasharray:6 4;}
+      .al{font:600 10px sans-serif;}
+      .note{font:400 11px sans-serif;fill:#64748b;}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1300" height="860" fill="#ffffff" />
+
+  
+  <text x="36" y="42" font-size="22" font-weight="800" fill="#0f172a">진형 프리셋 — 저장 · 불러오기 구조</text>
+  <text x="36" y="63" font-size="11.5" fill="#64748b">용병 배치를 프리셋에 저장하고, 불러올 때는 현재 편성할 수 있는 용병을 확인한다.</text>
+
+  
+  <g transform="translate(700,30)">
+    <line x1="0" y1="8" x2="22" y2="8" class="req" /><text x="28" y="12" class="al" fill="#475569">요청·응답</text>
+    <line x1="92" y1="8" x2="114" y2="8" class="bg" /><text x="120" y="12" class="al" fill="#475569">DB·SP 처리</text>
+    <line x1="198" y1="8" x2="220" y2="8" class="pur" /><text x="226" y="12" class="al" fill="#475569">대기실 교환</text>
+    <line x1="300" y1="8" x2="322" y2="8" class="gray dash" /><text x="328" y="12" class="al" fill="#475569">보조</text>
+    <circle cx="380" cy="8" r="8" fill="#1e293b" /><text x="380" y="12" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="394" y="12" class="al" fill="#475569">단계</text>
+  </g>
+  <line x1="36" y1="76" x2="1264" y2="76" stroke="#e5e9f0" stroke-width="1.2" />
+
+  
+  <rect class="lane" x="150" y="100" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="236" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="372" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="508" width="1120" height="120" rx="10" />
+  <rect class="lane" x="150" y="644" width="1120" height="120" rx="10" />
+
+  
+  <text class="glab" x="34" y="155">클라이언트</text><text class="gsub" x="34" y="171">프리셋 조작</text>
+  <text class="glab" x="34" y="291">게임 서버</text><text class="gsub" x="34" y="307">핸들러·게이트</text>
+  <text class="glab" x="34" y="427">DB 워커</text><text class="gsub" x="34" y="443">SP 오케스트레이션</text>
+  <text class="glab" x="34" y="563">공용 DB·SP</text><text class="gsub" x="34" y="579">프리셋 저장</text>
+  <text class="glab" x="34" y="699">대기실·캐시</text><text class="gsub" x="34" y="715">대기 용병</text>
+
+  
+  <rect x="168" y="116" width="200" height="88" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+  <text class="bt" x="184" y="142">프리셋 요청 (4종)</text>
+  <text class="bd" x="184" y="162">등록 · 이름변경</text>
+  <text class="bd" x="184" y="178">저장 · 불러오기</text>
+
+  <rect x="1064" y="116" width="200" height="88" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+  <text class="bt" x="1080" y="142">결과 수신</text>
+  <text class="bd" x="1080" y="162">프리셋 · 진형 갱신</text>
+  <text class="bd" x="1080" y="178">목록은 로그인 때 수신</text>
+
+  
+  <rect x="168" y="252" width="200" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="184" y="278">요청 핸들러</text>
+  <text class="bd" x="184" y="298">동작별 분기</text>
+  <text class="bd" x="184" y="314">등록 = 아이템 소모로 개방</text>
+  <text class="bd" x="184" y="330">7·8번 슬롯 유료</text>
+
+  <rect x="392" y="252" width="200" height="88" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" />
+  <text class="bt" x="408" y="278">사전 게이트</text>
+  <text class="bd" x="408" y="298">현재 편성 가능 여부</text>
+  <text class="bd" x="408" y="314">요청 상태 확인</text>
+  <text class="bd" x="408" y="330" fill="#b45309" font-weight="700">불러오기: 사망 용병 차단</text>
+
+  <rect x="1064" y="252" width="200" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="1080" y="278">응답 반영</text>
+  <text class="bd" x="1080" y="298">프리셋 · 진형 갱신</text>
+  <text class="bd" x="1080" y="314">고용 조건 재확인</text>
+
+  
+  <rect x="616" y="388" width="200" height="88" rx="9" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5" />
+  <text class="bt" x="632" y="414">SP 오케스트레이션</text>
+  <text class="bd" x="632" y="434">용병별 배치 저장</text>
+  <text class="bd" x="632" y="450">저장 결과 확인</text>
+
+  
+  <g>
+    <path d="M616,534 a100,8 0 0,1 200,0 l0,66 a100,8 0 0,1 -200,0 z" fill="#fff7e6" stroke="#d97706" stroke-width="1.5" />
+    <ellipse cx="716" cy="534" rx="100" ry="8" fill="#fffdf5" stroke="#d97706" stroke-width="1.5" />
+    <text class="bt" x="632" y="562">공용 DB · 저장 프로시저</text>
+    <text class="bd" x="632" y="582">프리셋 정의 + 용병 배치</text>
+    <text class="bd" x="632" y="598">트랜잭션 커밋 / 롤백</text>
+  </g>
+
+  <rect x="840" y="524" width="200" height="88" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+  <rect x="958" y="516" width="78" height="16" rx="8" fill="#dc2626" /><text x="997" y="528" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">수정</text>
+  <text class="bt" x="856" y="550">불러오기 판정 (SP)</text>
+  <text class="bd" x="856" y="570">치울 / 꺼낼 용병 산출</text>
+  <text class="bd" x="856" y="586">최종 배치 덮어쓰기</text>
+  <text class="bd" x="856" y="602" fill="#b45309" font-weight="700">빈 슬롯 없으면 중단</text>
+
+  
+  <rect x="168" y="660" width="200" height="88" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" />
+  <text class="bt" x="184" y="686">프리셋 관리</text>
+  <text class="bd" x="184" y="706">목록 조회</text>
+  <text class="bd" x="184" y="722">목록 정리</text>
+
+  <rect x="840" y="660" width="200" height="88" rx="9" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5" />
+  <text class="bt" x="856" y="686">용병 대기실</text>
+  <text class="bd" x="856" y="706">치울 용병 → 대기실</text>
+  <text class="bd" x="856" y="722">꺼낼 용병 ← 대기실</text>
+
+  <rect x="1064" y="660" width="200" height="88" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text class="bt" x="1080" y="686">인메모리 프리셋 캐시</text>
+  <text class="bd" x="1080" y="706">8칸 (영웅1 + 용병8)</text>
+  <text class="bd" x="1080" y="722">로그인 때 로드</text>
+
+  
+  
+  <path class="req" d="M268,204 L268,228 L492,228 L492,252" marker-end="url(#aBlue)" />
+  <circle cx="356" cy="216" r="9" fill="#1e293b" /><text x="356" y="220" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text class="al" x="370" y="220" fill="#2563eb">요청</text>
+
+  
+  <path class="req" d="M492,340 L492,364 L616,364 L616,388" marker-end="url(#aBlue)" />
+  <circle cx="536" cy="352" r="9" fill="#1e293b" /><text x="536" y="356" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text class="al" x="550" y="356" fill="#2563eb">검증 통과</text>
+
+  
+  <path class="bg" d="M716,476 L716,524" marker-end="url(#aOrange)" />
+  <circle cx="696" cy="500" r="9" fill="#1e293b" /><text x="696" y="504" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text class="al" x="682" y="504" fill="#ea7317" text-anchor="end">SP 처리</text>
+
+  
+  <path class="gray" d="M816,576 L840,576" />
+
+  
+  <path class="bg" d="M816,552 L828,552 L828,496 L1164,496 L1164,340" marker-end="url(#aOrange)" />
+  <path class="bg" d="M1164,496 L1164,660" marker-end="url(#aOrange)" />
+  <path class="req" d="M1164,252 L1164,204" marker-end="url(#aBlue)" />
+  <circle cx="1146" cy="452" r="9" fill="#1e293b" /><text x="1146" y="456" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text class="al" x="1132" y="456" fill="#ea7317" text-anchor="end">결과 반영</text>
+
+  
+  <path class="pur" d="M908,612 L908,660" marker-end="url(#aPurple)" />
+  <path class="pur" d="M972,660 L972,612" marker-end="url(#aPurple)" />
+  <circle cx="940" cy="636" r="9" fill="#1e293b" /><text x="940" y="640" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <text class="al" x="900" y="640" fill="#9333ea" text-anchor="end">대기실 교환</text>
+
+  
+  <text class="note" x="36" y="804">저장할 때는 용병과 위치를 기록하고, 적용하기 전에는 현재 편성 조건을 확인한다.</text>
+  <text class="note" x="36" y="824">불러올 때는 대기실과 현재 진형을 비교해 적용 가능한 배치를 반영한다.</text>
+</svg>

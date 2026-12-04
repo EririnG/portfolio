@@ -1,1 +1,185 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 216" role="img" aria-labelledby="t d"><title id="t">빌드 환경 전환</title><desc id="d">대상과 의존성 조사 → 프로젝트 변환 → 컴파일·링크 검증 → 게임 동작 검증. 빌드 성공과 게임 동작 검증을 별도 단계로 두었다.</desc><rect width="480" height="216" rx="8" fill="#edf2ee"/><g font-family="system-ui, sans-serif"><text x="20" y="30" font-size="17" font-weight="700" fill="#184d38">빌드 환경 전환</text><text x="25" y="68" font-size="15" fill="#486652">01</text><text x="66" y="68" font-size="19" fill="#202b24">대상과 의존성 조사</text><path d="M32 74v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="109" font-size="15" fill="#486652">02</text><text x="66" y="109" font-size="19" fill="#202b24">프로젝트 변환</text><path d="M32 115v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="150" font-size="15" fill="#486652">03</text><text x="66" y="150" font-size="19" fill="#202b24">컴파일·링크 검증</text><path d="M32 156v16" stroke="#85a18f" stroke-width="2"/><text x="25" y="191" font-size="15" fill="#486652">04</text><text x="66" y="191" font-size="19" fill="#202b24">게임 동작 검증</text></g></svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1200" width="1300" height="1200" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','Segoe UI',sans-serif">
+  <title>VS2008 → VS2017 마이그레이션 작업 절차</title>
+  <desc>VS2008 → VS2017 마이그레이션 작업 절차</desc>
+  <style>
+    :root { --bg:#ffffff; --ink:#1f2937; --muted:#4b5563; --line:#6b7280; --faint:#e5e7eb;
+            --p1:#e8f1fb; --p1s:#2563eb; --p2:#e6f4ea; --p2s:#15803d; --p3:#fff4e0; --p3s:#b45309; --p4:#f3e8fd; --p4s:#7e22ce;
+            --loop:#c2410c; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#111827; --ink:#f3f4f6; --muted:#cbd5e1; --line:#9ca3af; --faint:#374151;
+              --p1:#1e3a5f; --p1s:#60a5fa; --p2:#14532d; --p2s:#4ade80; --p3:#5a3a0a; --p3s:#fbbf24; --p4:#3b1d5e; --p4s:#c084fc;
+              --loop:#fb923c; }
+    }
+    .bg { fill:var(--bg); }
+    .ink { fill:var(--ink); }
+    .muted { fill:var(--muted); }
+    .title { font-size:24px; font-weight:700; }
+    .sub { font-size:13px; }
+    .step-title { font-size:15px; font-weight:700; }
+    .bullet { font-size:12.5px; }
+    .note { font-size:12px; }
+    .colhead { font-size:12px; font-weight:700; letter-spacing:0.5px; }
+    .num { font-size:13px; font-weight:700; fill:#ffffff; }
+    .phase { font-size:13px; font-weight:700; fill:#ffffff; }
+    .box { stroke-width:1.5; }
+    .b1 { fill:var(--p1); stroke:var(--p1s); } .c1 { fill:var(--p1s); }
+    .b2 { fill:var(--p2); stroke:var(--p2s); } .c2 { fill:var(--p2s); }
+    .b3 { fill:var(--p3); stroke:var(--p3s); } .c3 { fill:var(--p3s); }
+    .b4 { fill:var(--p4); stroke:var(--p4s); } .c4 { fill:var(--p4s); }
+    .flow { stroke:var(--line); stroke-width:2; fill:none; }
+    .loop { stroke:var(--loop); stroke-width:1.8; fill:none; stroke-dasharray:6 4; }
+    .looplabel { font-size:11px; font-weight:700; fill:var(--loop); }
+    .labelbg { fill:var(--bg); }
+    .rule { stroke:var(--faint); stroke-width:1; }
+    .phaseline { stroke-width:3; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280" />
+    </marker>
+    <marker id="arrowloop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1300" height="1200" />
+
+  
+  <text class="ink title" x="30" y="44">VS2008 → VS2017 마이그레이션 작업 절차</text>
+  <text class="muted sub" x="30" y="68">프로젝트 변환부터 빌드와 게임 테스트까지 · 실선은 진행 방향, 점선은 오류 확인 후 돌아가는 단계</text>
+  <line class="rule" x1="30" y1="84" x2="1270" y2="84" />
+  <text class="muted colhead" x="30" y="106">구간</text>
+  <text class="muted colhead" x="170" y="106">단계와 할 일</text>
+  <text class="muted colhead" x="1020" y="106">도구 · 입력 · 산출물</text>
+
+  
+  <line class="phaseline" x1="156" y1="120" x2="156" y2="220" stroke="#2563eb" />
+  <rect class="c1" x="30" y="156" width="110" height="28" rx="14" />
+  <text class="phase" x="85" y="175" text-anchor="middle">① 준비</text>
+
+  <line class="phaseline" x1="156" y1="250" x2="156" y2="610" stroke="#15803d" />
+  <rect class="c2" x="30" y="416" width="110" height="28" rx="14" />
+  <text class="phase" x="85" y="435" text-anchor="middle">② 변환</text>
+
+  <line class="phaseline" x1="156" y1="640" x2="156" y2="870" stroke="#b45309" />
+  <rect class="c3" x="30" y="741" width="110" height="28" rx="14" />
+  <text class="phase" x="85" y="760" text-anchor="middle">③ 검증</text>
+
+  <line class="phaseline" x1="156" y1="900" x2="156" y2="1130" stroke="#7e22ce" />
+  <rect class="c4" x="30" y="1001" width="110" height="28" rx="14" />
+  <text class="phase" x="85" y="1020" text-anchor="middle">④ 커밋 · 배포</text>
+
+  
+  <rect class="box b1" x="170" y="120" width="640" height="100" rx="8" />
+  <circle class="c1" cx="197" cy="144" r="13" /><text class="num" x="197" y="149" text-anchor="middle">1</text>
+  <text class="ink step-title" x="220" y="149">범위 조사 · 합의</text>
+  <text class="ink bullet" x="192" y="172">· 대상 솔루션과 빌드 구성 확정</text>
+  <text class="ink bullet" x="192" y="190">· 별도로 전환할 대상 구분</text>
+  <text class="ink bullet" x="192" y="208">· 완료 기준 · 커밋 규칙을 진행 문서에 먼저 기록</text>
+  <text class="muted note" x="1020" y="150">입력: .sln / .vcproj 목록</text>
+  <text class="muted note" x="1020" y="168">산출물: 전환 범위 문서</text>
+  <text class="muted note" x="1020" y="186">(완료 기준, 제외 대상)</text>
+  <line class="flow" x1="490" y1="220" x2="490" y2="244" marker-end="url(#arrow)" />
+
+  
+  <rect class="box b2" x="170" y="250" width="640" height="100" rx="8" />
+  <circle class="c2" cx="197" cy="274" r="13" /><text class="num" x="197" y="279" text-anchor="middle">2</text>
+  <text class="ink step-title" x="220" y="279">프로젝트 변환 (vcproj → vcxproj)</text>
+  <text class="ink bullet" x="192" y="302">· VS2013 vcupgrade로 스크래치 복사본을 변환 (.vcxproj / .filters / .props)</text>
+  <text class="ink bullet" x="192" y="320">· 변환 전 프로젝트 설정 확인</text>
+  <text class="ink bullet" x="192" y="338">· 변환 결과와 경고 확인</text>
+  <text class="muted note" x="1020" y="280">도구: vcupgrade.exe (VS2013)</text>
+  <text class="muted note" x="1020" y="298">입력: 트리 .vcproj / .vsprops</text>
+  <text class="muted note" x="1020" y="316">산출물: 변환된 프로젝트</text>
+  <line class="flow" x1="490" y1="350" x2="490" y2="374" marker-end="url(#arrow)" />
+
+  
+  <rect class="box b2" x="170" y="380" width="640" height="100" rx="8" />
+  <circle class="c2" cx="197" cy="404" r="13" /><text class="num" x="197" y="409" text-anchor="middle">3</text>
+  <text class="ink step-title" x="220" y="409">후처리 (대상 구성만 VS2017용으로 정리)</text>
+  <text class="ink bullet" x="192" y="432">· 대상 툴셋과 SDK 정리</text>
+  <text class="ink bullet" x="192" y="450">· 속성 시트와 전처리기 설정 확인</text>
+  <text class="ink bullet" x="192" y="468">· 라이브러리 의존성과 링크 순서 정리</text>
+  <text class="muted note" x="1020" y="410">도구: 프로젝트 설정 도구</text>
+  <text class="muted note" x="1020" y="428">입력: 대상 구성</text>
+  <text class="muted note" x="1020" y="446">산출물: *.post.vcxproj</text>
+  <line class="flow" x1="490" y1="480" x2="490" y2="504" marker-end="url(#arrow)" />
+
+  
+  <rect class="box b2" x="170" y="510" width="640" height="100" rx="8" />
+  <circle class="c2" cx="197" cy="534" r="13" /><text class="num" x="197" y="539" text-anchor="middle">4</text>
+  <text class="ink step-title" x="220" y="539">작업 트리 반영 + 솔루션 변환</text>
+  <text class="ink bullet" x="192" y="562">· 후처리된 vcxproj / .filters를 트리에 복사 (NEW / REPLACE 기록)</text>
+  <text class="ink bullet" x="192" y="580">· .sln의 프로젝트 참조를 vcxproj로, 헤더를 VS2017로 변경</text>
+  <text class="ink bullet" x="192" y="598">· 변환 원본 vcproj가 트리보다 오래되면 파일 목록 비교 후 누락 항목 추가</text>
+  <text class="muted note" x="1020" y="540">도구: 솔루션 변환 도구</text>
+  <text class="muted note" x="1020" y="558">입력: 프로젝트 참조 목록</text>
+  <text class="muted note" x="1020" y="576">산출물: 트리 .vcxproj / .filters / .sln</text>
+  <line class="flow" x1="490" y1="610" x2="490" y2="634" marker-end="url(#arrow)" />
+
+  
+  <rect class="box b3" x="170" y="640" width="640" height="100" rx="8" />
+  <circle class="c3" cx="197" cy="664" r="13" /><text class="num" x="197" y="669" text-anchor="middle">5</text>
+  <text class="ink step-title" x="220" y="669">소스 수정 (컴파일 오류)</text>
+  <text class="ink bullet" x="192" y="692">· C++ 표준 적합성: static_assert, 템플릿 이름 조회, C2429 등</text>
+  <text class="ink bullet" x="192" y="710">· ATL / MFC · Windows SDK 헤더 차이 (afxv_w32.h, atlisapi.h 등)</text>
+  <text class="ink bullet" x="192" y="728">· 소스 파일의 기존 인코딩 보존</text>
+  <text class="muted note" x="1020" y="670">도구: 소스 편집 도구</text>
+  <text class="muted note" x="1020" y="688">검사: 파일 인코딩</text>
+  <text class="muted note" x="1020" y="706">산출물: 수정된 .cpp / .h</text>
+  <line class="flow" x1="490" y1="740" x2="490" y2="764" marker-end="url(#arrow)" />
+
+  
+  <rect class="box b3" x="170" y="770" width="640" height="100" rx="8" />
+  <circle class="c3" cx="197" cy="794" r="13" /><text class="num" x="197" y="799" text-anchor="middle">6</text>
+  <text class="ink step-title" x="220" y="799">빌드 검증</text>
+  <text class="ink bullet" x="192" y="822">· 구성별 빌드 로그와 오류·경고 확인</text>
+  <text class="ink bullet" x="192" y="840">· 링크 오류를 경로, 라이브러리, 빌드 구성별로 분류</text>
+  <text class="ink bullet" x="192" y="858">· 같은 표본을 다시 빌드 → 전 구성 성공이면 다음 단계</text>
+  <text class="muted note" x="1020" y="800">도구: MSBuild</text>
+  <text class="muted note" x="1020" y="818">입력: 빌드 구성</text>
+  <text class="muted note" x="1020" y="836">산출물: 구성별 빌드 로그</text>
+  <line class="flow" x1="490" y1="870" x2="490" y2="894" marker-end="url(#arrow)" />
+
+  
+  <rect class="box b4" x="170" y="900" width="640" height="100" rx="8" />
+  <circle class="c4" cx="197" cy="924" r="13" /><text class="num" x="197" y="929" text-anchor="middle">7</text>
+  <text class="ink step-title" x="220" y="929">커밋 대상 정리</text>
+  <text class="ink bullet" x="192" y="952">· 변경 유형에 따라 파일 확인</text>
+  <text class="ink bullet" x="192" y="970">· 소스와 빌드 산출물 구분</text>
+  <text class="ink bullet" x="192" y="988">· 커밋 후 남은 변경 사항 확인</text>
+  <text class="muted note" x="1020" y="930">도구: 버전 관리 도구</text>
+  <text class="muted note" x="1020" y="948">검사: 변경 파일 목록</text>
+  <text class="muted note" x="1020" y="966">산출물: 커밋 대상 목록</text>
+  <line class="flow" x1="490" y1="1000" x2="490" y2="1024" marker-end="url(#arrow)" />
+
+  
+  <rect class="box b4" x="170" y="1030" width="640" height="100" rx="8" />
+  <circle class="c4" cx="197" cy="1054" r="13" /><text class="num" x="197" y="1059" text-anchor="middle">8</text>
+  <text class="ink step-title" x="220" y="1059">빌드 머신 검증</text>
+  <text class="ink bullet" x="192" y="1082">· 체크아웃 후 VS2017 빌드, 오류가 나면 로그를 공유해 원인 분석</text>
+  <text class="ink bullet" x="192" y="1100">· 오래된 출력물 정리 (stale PDB, 로컬 빌드 lib) 후 Rebuild</text>
+  <text class="ink bullet" x="192" y="1118">· 로컬 변경(props / define) 여부 확인 → 재현되면 5 · 6단계로</text>
+  <text class="muted note" x="1020" y="1060">담당: 빌드 머신 / 사용자</text>
+  <text class="muted note" x="1020" y="1078">입력: 빌드 로그 (붙여넣기)</text>
+  <text class="muted note" x="1020" y="1096">산출물: 검증 기록</text>
+
+  
+  <path class="loop" d="M 810 835 H 890 V 690 H 818" marker-end="url(#arrowloop)" />
+  <rect class="labelbg" x="894" y="748" width="118" height="16" />
+  <text class="looplabel" x="898" y="760">컴파일 오류 → 5단계</text>
+
+  <path class="loop" d="M 810 805 H 830 V 430 H 818" marker-end="url(#arrowloop)" />
+  <rect class="labelbg" x="834" y="552" width="110" height="16" />
+  <text class="looplabel" x="838" y="564">설정 오류 → 3단계</text>
+
+  <path class="loop" d="M 810 1080 H 860 V 850 H 818" marker-end="url(#arrowloop)" />
+  <rect class="labelbg" x="864" y="952" width="124" height="16" />
+  <text class="looplabel" x="868" y="964">머신 오류 → 6단계</text>
+
+  
+  <line class="rule" x1="30" y1="1150" x2="1270" y2="1150" />
+  <text class="muted note" x="30" y="1172">검증: 전환 대상의 빌드를 확인한 뒤 기본 게임 동작과 출시 전 테스트를 진행했다.</text>
+  <text class="muted note" x="30" y="1190">확인 기준: 개발 환경의 빌드 성공과 실제 게임의 동작 검증을 구분했다.</text>
+</svg>
