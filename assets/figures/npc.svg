@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1080" width="1400" height="1080" role="img" aria-labelledby="diagram-title diagram-desc" xml:lang="ko">
+  <title id="diagram-title">멀티플레이 텍스트 RPG MVP — 전체 구조와 구현 현황</title>
+  <desc id="diagram-desc">한국어 명령을 ASP.NET Core 서버가 판정하고 PostgreSQL에 커밋한다. 확정 결과 전송과 AI 서술 생성이 비동기로 진행되며, SignalR은 최초 결과 처리 후 같은 행동 기록에 서술을 반영한다. 캠페인, NPC 기억, 운영 안전장치, 플레이어 발언 원장은 P6-3-3B까지 구현되었고 NPC 구조화 발언은 P6-3-3C 설계 단계다.</desc>
+
+  <defs>
+    <style>
+      text{font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;fill:#0f172a}
+      .heading{font-size:32px;font-weight:800;letter-spacing:-.8px}
+      .subtitle{font-size:14px;fill:#475569}
+      .section{font-size:19px;font-weight:750}
+      .lane{fill:#f8fafc;stroke:#e2e8f0}
+      .gutter{font-size:15px;font-weight:750;fill:#334155}
+      .subgutter{font-size:12px;fill:#64748b}
+      .node{stroke-width:1.4}
+      .blue{fill:#eff6ff;stroke:#93c5fd}
+      .orange{fill:#fff7ed;stroke:#fdba74}
+      .purple{fill:#faf5ff;stroke:#d8b4fe}
+      .green{fill:#ecfdf5;stroke:#86efac}
+      .neutral{fill:#fff;stroke:#dbe3ed}
+      .title{font-size:15.5px;font-weight:750}
+      .body{font-size:13px;fill:#334155}
+      .small{font-size:12px;fill:#475569}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:12.5px;fill:#475569}
+      .legend{font-size:12px;font-weight:650;fill:#334155}
+      .badge{font-size:12px;font-weight:750}
+      .step{font-family:Consolas,monospace;font-size:12px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}
+      .edge{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .request{stroke:#2563eb;marker-end:url(#arrow-blue)}
+      .persist{stroke:#c35e13;marker-end:url(#arrow-orange)}
+      .async{stroke:#7e22ce;marker-end:url(#arrow-purple)}
+      .depends{stroke:#64748b;stroke-dasharray:5 5;marker-end:url(#arrow-gray)}
+      .rule{stroke:#dbe3ed}
+      .footer{font-size:12px;fill:#475569}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c35e13"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7e22ce"/></marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect width="1400" height="1080" fill="#fff"/>
+  <text class="heading" x="36" y="53">멀티플레이 텍스트 RPG MVP</text>
+  <text class="subtitle" x="37" y="78">서버가 게임 결과를 확정하고, AI가 그 결과를 한국어 장면과 NPC 대사로 풀어낸다.</text>
+  <rect x="1118" y="32" width="246" height="31" rx="15.5" fill="#ecfdf5"/>
+  <text class="badge" x="1241" y="52" text-anchor="middle" style="fill:#166534">P6-3-3B까지 구현</text>
+  <line class="rule" x1="36" y1="98" x2="1364" y2="98"/>
+
+  <text class="section" x="36" y="131">행동 처리와 서술 전달</text>
+  <g transform="translate(875,122)">
+    <path class="edge request" d="M0 0H21"/><text class="legend" x="29" y="4">요청·전송</text>
+    <path class="edge persist" d="M120 0H141"/><text class="legend" x="149" y="4">저장·Outbox</text>
+    <path class="edge async" d="M254 0H275"/><text class="legend" x="283" y="4">비동기 생성</text>
+    <path class="edge depends" d="M386 0H407"/><text class="legend" x="415" y="4">전송 순서</text>
+  </g>
+
+  <rect class="lane" x="148" y="149" width="1216" height="104" rx="10"/>
+  <rect class="lane" x="148" y="279" width="1216" height="116" rx="10"/>
+  <rect class="lane" x="148" y="421" width="1216" height="130" rx="10"/>
+  <rect class="lane" x="148" y="577" width="1216" height="112" rx="10"/>
+  <text class="gutter" x="36" y="197">클라이언트</text><text class="subgutter" x="36" y="217">브라우저</text>
+  <text class="gutter" x="36" y="332">게임 서버</text><text class="subgutter" x="36" y="352">ASP.NET Core</text>
+  <text class="gutter" x="36" y="475">저장소</text><text class="subgutter" x="36" y="495">EF Core</text><text class="subgutter" x="36" y="513">PostgreSQL</text>
+  <text class="gutter" x="36" y="630">서술 워커</text><text class="subgutter" x="36" y="650">비동기 작업</text>
+
+  <!-- 흐름은 노드 경계에서 연결한다. -->
+  <path class="edge request" d="M294 242V291"/>
+  <path class="edge request" d="M420 337H474"/>
+  <path class="edge persist" d="M600 383V434"/>
+  <path class="edge persist" d="M726 483H780"/>
+  <path class="edge request" d="M906 434V383"/>
+  <path class="edge request" d="M906 291V242"/>
+  <path class="edge async" d="M600 532V589"/>
+  <path class="edge async" d="M726 634H780"/>
+  <path class="edge async" d="M1032 634H1086"/>
+  <path class="edge persist" d="M1218 589V532"/>
+  <path class="edge request" d="M1218 434V383"/>
+  <path class="edge request" d="M1218 291V242"/>
+  <path class="edge depends" d="M1032 483H1086"/>
+  <text class="small" x="1060" y="568" text-anchor="middle" style="font-size:11px">② 처리 후 ④ 전송</text>
+
+  <!-- 브라우저 -->
+  <g transform="translate(168,160)">
+    <rect class="node blue" width="252" height="82" rx="8"/>
+    <circle cx="23" cy="23" r="10" fill="#1e3a8a"/><text class="step" x="23" y="23">1</text>
+    <text class="title" x="42" y="29">한국어 자유 입력</text>
+    <text class="body" x="16" y="52">“폐광으로 어떻게 가나요?”</text>
+    <text class="small" x="16" y="70">현재 장면 · 참가자 · 대화 기록</text>
+  </g>
+  <g transform="translate(780,160)">
+    <rect class="node blue" width="252" height="82" rx="8"/>
+    <circle cx="23" cy="23" r="10" fill="#1e3a8a"/><text class="step" x="23" y="23">2</text>
+    <text class="title" x="42" y="29">서버 확정 결과 표시</text>
+    <text class="body" x="16" y="52">행동 결과가 먼저 화면에 반영</text>
+    <text class="small" x="16" y="70">같은 장소의 플레이어에게 공유</text>
+  </g>
+  <g transform="translate(1086,160)">
+    <rect class="node blue" width="264" height="82" rx="8"/>
+    <circle cx="23" cy="23" r="10" fill="#1e3a8a"/><text class="step" x="23" y="23">4</text>
+    <text class="title" x="42" y="29">장면·NPC 대사 갱신</text>
+    <text class="mono" x="16" y="52">action_log_id</text>
+    <text class="small" x="16" y="70">같은 행동 기록에 후속 서술 반영</text>
+  </g>
+
+  <!-- 서버 -->
+  <g transform="translate(168,291)">
+    <rect class="node blue" width="252" height="92" rx="8"/>
+    <text class="title" x="16" y="26">명령 해석 · 요청 검증</text>
+    <text class="body" x="16" y="49">한국어 규칙 우선 · OpenAI 보조</text>
+    <text class="body" x="16" y="68">이동 · 대화 · 조사 · 자유행동</text>
+    <text class="small" x="16" y="85">플레이어 인증 · 요청 재생 방지</text>
+  </g>
+  <g transform="translate(474,291)">
+    <rect class="node green" width="252" height="92" rx="8"/>
+    <text class="title" x="16" y="26">월드·캠페인 규칙 판정</text>
+    <text class="body" x="16" y="49">위치·대상과 행동 가능 여부 검증</text>
+    <text class="body" x="16" y="68">성공·부분 성공·실패 등 결과 확정</text>
+    <text class="small" x="16" y="85">WorldTick · 이벤트 · 캠페인 진행</text>
+  </g>
+  <g transform="translate(780,291)">
+    <rect class="node blue" width="252" height="92" rx="8"/>
+    <text class="title" x="16" y="26">SignalR · 초기 결과</text>
+    <text class="body" x="16" y="49">공개 행동 → 같은 장소에 전송</text>
+    <text class="body" x="16" y="68">귓속말 → 주변에는 공개 단서만</text>
+    <text class="small" x="16" y="85">Outbox Dispatcher</text>
+  </g>
+  <g transform="translate(1086,291)">
+    <rect class="node blue" width="264" height="92" rx="8"/>
+    <text class="title" x="16" y="26">SignalR · 서술 수신자 결정</text>
+    <text class="body" x="16" y="49">공개 대화 → 같은 장소에 공유</text>
+    <text class="body" x="16" y="68">귓속말 → 요청자에게만 본문 전송</text>
+    <text class="small" x="16" y="85">ReceiveNarrationReady</text>
+  </g>
+
+  <!-- 저장 계층 -->
+  <g transform="translate(474,434)">
+    <rect class="node orange" width="252" height="98" rx="8"/>
+    <text class="title" x="16" y="27">게임 결과 트랜잭션 커밋</text>
+    <text class="body" x="16" y="50">월드 상태 · 행동 로그 · 캠페인</text>
+    <text class="body" x="16" y="69">플레이어 발언 원장 · Outbox</text>
+    <text class="small" x="16" y="87">결과 알림과 서술 요청을 함께 기록</text>
+  </g>
+  <g transform="translate(780,434)">
+    <rect class="node orange" width="252" height="98" rx="8"/>
+    <text class="title" x="16" y="27">확정 결과 Outbox</text>
+    <text class="mono" x="16" y="50">PlayerActionCompleted</text>
+    <text class="small" x="16" y="72">이동은 별도 위치 변경 이벤트 사용</text>
+  </g>
+  <g transform="translate(1086,434)">
+    <rect class="node orange" width="264" height="98" rx="8"/>
+    <text class="title" x="16" y="27">후속 서술 Outbox</text>
+    <text class="mono" x="16" y="50">StoryNarrationReady</text>
+    <text class="small" x="16" y="72">초기 메시지를 선행 처리로 지정</text>
+  </g>
+
+  <!-- 워커 -->
+  <g transform="translate(474,589)">
+    <rect class="node purple" width="252" height="90" rx="8"/>
+    <circle cx="23" cy="22" r="10" fill="#6b21a8"/><text class="step" x="23" y="22">3</text>
+    <text class="title" x="42" y="28">서술 요청 처리</text>
+    <text class="mono" x="16" y="51">StoryNarrationRequested</text>
+    <text class="body" x="16" y="73">서버 결과 · 장면 · NPC 문맥 구성</text>
+  </g>
+  <g transform="translate(780,589)">
+    <rect class="node purple" width="252" height="90" rx="8"/>
+    <text class="title" x="16" y="28">Mock / OpenAI Story Service</text>
+    <text class="body" x="16" y="51">행동·이동 서술 · NPC 대사 생성</text>
+    <text class="small" x="16" y="73">시간 초과·API 오류·한도 초과 → Mock</text>
+  </g>
+  <g transform="translate(1086,589)">
+    <rect class="node purple" width="264" height="90" rx="8"/>
+    <text class="title" x="16" y="28">서술 완료 처리</text>
+    <text class="body" x="16" y="51">행동 로그에 서술 결과 저장</text>
+    <text class="small" x="16" y="73">NPC 기억 투영 · 완료 메시지 기록</text>
+  </g>
+
+  <text class="section" x="36" y="729">구현된 게임 시스템과 운영 기능</text>
+  <g transform="translate(36,749)">
+    <rect class="node green" width="320" height="132" rx="9"/>
+    <text class="title" x="16" y="28">공동 장면 · 캠페인</text>
+    <text class="body" x="16" y="52">장소 4곳 · NPC 3명 · 온라인 명단</text>
+    <text class="body" x="16" y="72">장소별 장면 기록 · 재접속 시 복구</text>
+    <text class="body" x="16" y="92">마일스톤 · 개인 발견 / 공개 사실</text>
+    <text class="body" x="16" y="112">성공 결말 3개 · 시간 만료 결말 1개</text>
+  </g>
+  <g transform="translate(372,749)">
+    <rect class="node green" width="320" height="132" rx="9"/>
+    <text class="title" x="16" y="28">NPC 인격 · 장기 기억</text>
+    <text class="body" x="16" y="52">마레나 · 브란 · 세린의 고정 이름과 말투</text>
+    <text class="body" x="16" y="72">캠페인별 사실·믿음·소문과 장기 기억</text>
+    <text class="body" x="16" y="92">공개 범위와 신뢰 조건에 맞춰 문맥 구성</text>
+    <text class="body" x="16" y="112">질문·인사만으로 관계 수치 자동 상승 없음</text>
+  </g>
+  <g transform="translate(708,749)">
+    <rect class="node green" width="320" height="132" rx="9"/>
+    <text class="title" x="16" y="28">플레이어 발언 · 약속 원장</text>
+    <text class="body" x="16" y="52">규칙으로 주장·부정·소문·약속 추출</text>
+    <text class="body" x="16" y="72">발언 당시 지식과 이후 서버 증거를 보존</text>
+    <text class="body" x="16" y="92">서버 규칙이 있는 약속 → ACTIVE</text>
+    <text class="body" x="16" y="112">서술용 약속 → UNTRACKED</text>
+  </g>
+  <g transform="translate(1044,749)">
+    <rect class="node green" width="320" height="132" rx="9"/>
+    <text class="title" x="16" y="28">운영 · AI 비용 보호</text>
+    <text class="body" x="16" y="52">헬스 체크 · 관리자 현황 · 지속 경보</text>
+    <text class="body" x="16" y="72">Outbox 재시도 · 처리 실패 기록</text>
+    <text class="body" x="16" y="92">일일 비용 예약 · 플레이어별 호출 한도</text>
+    <text class="body" x="16" y="112">동시 호출 기본 상한 5개 · circuit breaker</text>
+  </g>
+
+  <text class="section" x="36" y="921">NPC 발언 원장 진행 상태</text>
+  <g transform="translate(36,939)">
+    <rect class="node green" width="424" height="76" rx="9"/>
+    <text class="badge" x="16" y="24" style="fill:#166534">구현 · P6-3-3A–B</text>
+    <text class="title" x="16" y="49">플레이어 발언과 약속 등록</text>
+    <text class="small" x="16" y="67">플레이어 발언을 행동 로그와 함께 저장</text>
+  </g>
+  <g transform="translate(476,939)">
+    <rect class="node purple" width="432" height="76" rx="9"/>
+    <text class="badge" x="16" y="24" style="fill:#6b21a8">설계 · P6-3-3C</text>
+    <text class="title" x="16" y="49">NPC 구조화 발언 · 원장 연동</text>
+    <text class="small" x="16" y="67">허용 지식 검증 · Mock fallback · 응답 스키마 V3</text>
+  </g>
+  <g transform="translate(924,939)">
+    <rect class="node neutral" width="440" height="76" rx="9"/>
+    <text class="badge" x="16" y="24" style="fill:#475569">예정 · P6-3-3D</text>
+    <text class="title" x="16" y="49">약속·주장 판정 및 관계 반영</text>
+    <text class="small" x="16" y="67">이행·위반과 근거 있는 판단을 신뢰·기억에 연결</text>
+  </g>
+
+  <line class="rule" x1="36" y1="1034" x2="1364" y2="1034"/>
+  <text class="footer" x="36" y="1056">P6-3-3B 검증 기록 · 단위 테스트 240/240 통과 · Docker PostgreSQL/SignalR 통합 테스트 20건 건너뜀</text>
+  <text class="footer" x="1364" y="1056" text-anchor="end">RPG_AI_NPC · 로컬 소스 기준</text>
+</svg>
