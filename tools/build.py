@@ -1,0 +1,37 @@
+"""Build the public HTML pages from the case notes (Python 3, no dependencies)."""
+from pathlib import Path
+from html import escape
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+notes = json.loads((ROOT / "content/cases.json").read_text(encoding="utf8"))
+def link(slug):
+    return "./" + slug + ".html"
+
+def page(title, body, rail):
+    return f'''<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | 백강민</title><link rel="stylesheet" href="./journal.css"><script defer src="./filter.js"></script></head><body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="wrap top"><a class="brand" href="./index.html"><b>BG</b> 서버 개발 노트</a><nav aria-label="주 메뉴"><a href="./index.html#notes">기술 기록</a><a href="./index.html#career">경력</a><a href="https://github.com/EririnG">GitHub ↗</a></nav></div></header>
+<div class="wrap layout"><aside class="side"><span class="mono">AUTHOR</span><h2>백강민</h2><p>게임 서버 프로그래머<br>C++ · SQL Server</p>{rail}<hr><a href="https://erin-loft.tistory.com">개발 블로그 ↗</a></aside><main id="main">{body}</main></div><footer class="wrap">백강민 · 게임 서버 개발 기록</footer></body></html>'''
+
+def save(name, data):
+    (ROOT / name).write_text(data, encoding="utf8")
+
+cards = []
+tags = sorted({tag for n in notes for tag in n["tags"]})
+for i,n in enumerate(notes,1):
+    title, desc, slug = n["title"], n["desc"], n["slug"]
+    meta = " · ".join(n["tags"])
+    cards.append(f'<a class="entry" data-tags="{escape("|".join(n["tags"]))}" href="{link(slug)}"><small>{i:02} / {meta}</small><h3>{title}</h3><p>{desc}</p><span>{n["when"]}</span></a>')
+    sections = "".join(f'<section id="s{j}"><h2>{h}</h2><p>{p}</p></section>' for j,(h,p) in enumerate(n["sections"],1))
+    toc = '<hr><span class="mono">이 글의 목차</span>' + "".join(f'<a class="toc" href="#s{j}">{h}</a>' for j,(h,_) in enumerate(n["sections"],1))
+    nxt=notes[i % len(notes)]
+    save(slug+".html", page(title,f'<article><a class="back" href="./index.html#notes">← 기술 기록</a><div class="kicker">CASE {i:02} / {meta}</div><h1>{title}</h1><small>{n["when"]}</small><p class="lead">{desc}</p>{sections}<a class="next" href="{link(nxt["slug"])}">다음 기록 · {nxt["title"]} →</a></article>',toc))
+
+buttons=''.join(f'<button type="button" data-tag="{t}" aria-pressed="false">{t}</button>' for t in tags)
+body=f'''<div class="kicker">ENGINEERING JOURNAL / GAME SERVER</div><h1>백강민의 서버 개발 노트</h1><p class="lead">아틀란티카에 첫 인게임 결제를 도입한 서버 개발자입니다.</p>
+<a class="feature" href="./incident.html"><small>대표 기록 / 라이브 장애 분석</small><h2>크래시가 난 위치가 곧 원인일까?</h2><p>덤프와 로그에서 단서를 찾고, 수정 전후에 같은 조건을 반복해 원인에 대한 판단을 검증했습니다.</p><strong>사례 읽기 →</strong></a>
+<section id="notes"><div class="bar"><h2>기술 기록</h2><output id="count" aria-live="polite">5편</output></div><div id="filters" hidden><input id="search" type="search" placeholder="제목 · 설명 · 기술 검색" aria-label="기술 기록 검색"><div class="tags"><button type="button" data-tag="" aria-pressed="true">전체</button>{buttons}</div></div><div id="entries">{"".join(cards)}</div><p hidden id="empty">일치하는 기록이 없습니다. <button type="button" id="reset">조건 초기화</button></p></section>
+<section id="career"><h2>경력</h2><h3>밸로프 · 아틀란티카</h3><small>2025.01 – 재직 중</small><p>C++ 콘텐츠 서버와 MSSQL 테이블·프로시저, 패킷 설계 및 테스트. EU 격주 정기점검과 라이브 장애 대응.</p><h3>KOG · 서버 프로그래머 인턴</h3><small>2024.07 – 2024.08</small><p>C# 서버 구조를 문서화하고 최근 3시간의 매치메이킹 데이터를 바탕으로 예상 대기 시간을 계산해 클라이언트에 전달했습니다.</p></section>'''
+save("index.html",page("게임 서버 개발 노트",body,'<hr><a class="toc" href="#notes">기술 기록 <small>05</small></a><a class="toc" href="#career">경력</a>'))
