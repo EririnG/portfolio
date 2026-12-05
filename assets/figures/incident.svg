@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 804" width="1200" height="804" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">라이브 서버 장애: 추측에서 재현까지</title>
+  <desc id="desc">게임 서버 프로세스가 객체를 참조하다 멈췄다. 덤프와 로그로 작업 시점을 좁히고 소스에서 공유 객체의 수명을 확인했다. 수정 전에는 한 작업이 사용을 끝낸 뒤에도 다른 작업이 같은 객체를 참조했다. 수정 후에는 작업별 객체를 사용한다. 수정 전후 같은 조건으로 검증했고 라이브 반영 이후 같은 장애는 관찰되지 않았다.</desc>
+  <defs>
+    <style>
+      text{font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;fill:#172730}
+      .title{font-size:36px;font-weight:700}.section{font-size:23px;font-weight:700}
+      .sub{font-size:18px;fill:#435660}.body{font-size:17px;fill:#354854}
+      .label{font-size:17px;font-weight:700}.small{font-size:15px;fill:#52656b}
+      .code{font:700 15px Consolas,monospace;fill:#35635a}
+      .blue{fill:#1d5397}.rust{fill:#963d28}.green{fill:#156247}
+      .rule{stroke:#ced9db}.edge{fill:none;stroke:#586c78;stroke-width:2;marker-end:url(#arr)}
+      .node{fill:white;stroke:#bdcace;stroke-width:1.5}
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8.5" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#586c78"/></marker>
+  </defs>
+  <rect width="1200" height="804" fill="white"/>
+  <text class="code" x="40" y="35">CASE 02  /  C++ LIVE SERVER</text>
+  <text class="title" x="40" y="82">라이브 서버 장애: 추측에서 재현까지</text>
+  <text class="sub" x="40" y="119">서버가 멈춘 곳은 객체를 참조하는 줄이었다. 바꿔야 했던 것은 두 작업이 객체를 공유하는 방식이었다.</text>
+  <path class="rule" d="M40 141H1160"/>
+
+  <text class="section" x="40" y="182">01. 무엇을 근거로 원인을 좁혔나</text>
+  <g transform="translate(40 204)">
+    <rect width="347" height="121" rx="5" fill="#edf5ff"/>
+    <text class="label blue" x="17" y="31">덤프  /  어디서 멈췄나</text>
+    <text class="body" x="17" y="67">호출 스택에서 객체 참조 지점을 찾았다.</text>
+    <text class="small" x="17" y="96">그 줄만으로는 누가 수명을 끝냈는지 모른다.</text>
+  </g>
+  <path class="edge" d="M393 264h29"/>
+  <g transform="translate(428 204)">
+    <rect width="344" height="121" rx="5" fill="#f1f2fa"/>
+    <text class="label" x="17" y="31">로그·소스  /  무엇이 먼저였나</text>
+    <text class="body" x="17" y="67">당시 작업과 다른 스레드의 위치를 대조해</text>
+    <text class="body" x="17" y="94">객체를 쓰는 쪽과 해제하는 쪽을 따라갔다.</text>
+  </g>
+  <path class="edge" d="M778 264h29"/>
+  <g transform="translate(812 204)">
+    <rect width="348" height="121" rx="5" fill="#eef5ee"/>
+    <text class="label green" x="17" y="31">재현  /  같은 증상이 나타나는가</text>
+    <text class="body" x="17" y="67">수정 전에 테스트 환경에서 증상을 재현해</text>
+    <text class="body" x="17" y="94">수정 결과를 비교할 기준을 만들었다.</text>
+  </g>
+
+  <text class="section" x="40" y="376">02. 같은 객체를 쓰던 두 작업을 분리했다</text>
+  <rect x="40" y="398" width="546" height="194" rx="5" fill="#fff5ef" stroke="#e7c5b9"/>
+  <text class="label rust" x="60" y="430">수정 전  /  하나의 공유 객체</text>
+  <rect class="node" x="60" y="449" width="189" height="40" rx="4"/>
+  <rect class="node" x="60" y="505" width="189" height="40" rx="4"/>
+  <text class="body" x="76" y="475">작업 A · 사용 종료</text>
+  <text class="body" x="76" y="531">작업 B · 이후 참조</text>
+  <path class="edge" d="M250 469H280L329 491"/><path class="edge" d="M250 525H280L329 503"/>
+  <rect x="335" y="469" width="194" height="54" rx="4" fill="#fff" stroke="#aa5341" stroke-dasharray="6 4"/>
+  <text class="label rust" x="432" y="503" text-anchor="middle">이미 해제된 객체</text>
+  <text class="small" x="60" y="574">A가 끝낸 객체를 B는 여전히 쓸 수 있다고 가정했다.</text>
+
+  <rect x="606" y="398" width="554" height="194" rx="5" fill="#eff7f1" stroke="#bdd6c4"/>
+  <text class="label green" x="626" y="430">수정 후  /  작업별 객체</text>
+  <rect class="node" x="626" y="449" width="148" height="40" rx="4"/>
+  <rect class="node" x="626" y="505" width="148" height="40" rx="4"/>
+  <text class="body" x="700" y="475" text-anchor="middle">작업 A</text>
+  <text class="body" x="700" y="531" text-anchor="middle">작업 B</text>
+  <path class="edge" d="M775 469h64"/><path class="edge" d="M775 525h64"/>
+  <rect class="node" x="846" y="449" width="202" height="40" rx="4"/>
+  <rect class="node" x="846" y="505" width="202" height="40" rx="4"/>
+  <text class="label green" x="947" y="475" text-anchor="middle">A 전용 객체</text>
+  <text class="label green" x="947" y="531" text-anchor="middle">B 전용 객체</text>
+  <text class="small" x="626" y="574">A의 작업 종료가 B가 쓰는 객체의 수명을 끝내지 않는다.</text>
+
+  <text class="section" x="40" y="644">03. 무엇을 확인했고, 어디까지 말할 수 있나</text>
+  <path class="rule" d="M40 666H1160"/>
+  <text class="label blue" x="40" y="700">테스트 환경</text><text class="body" x="190" y="700">수정 전과 같은 조건에서 작업을 반복하며, 다른 계정의 일반 플레이도 함께 확인했다.</text>
+  <path class="rule" d="M40 717H1160"/>
+  <text class="label green" x="40" y="751">라이브 반영 후</text><text class="body" x="190" y="751">같은 크래시는 관찰되지 않았다. 서버 전체의 동시 실행 문제까지 검증했다는 뜻은 아니다.</text>
+</svg>
